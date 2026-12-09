@@ -1,0 +1,2265 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="ثبت و تحلیل آفلاین عملکرد تست‌زنی کنکور">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>(function(){try{var t=localStorage.getItem("testyar.theme");if(!t){["testyar.v3","testyar.v2"].forEach(function(k){if(t)return;var r=localStorage.getItem(k);if(r){var o=JSON.parse(r);if(o&&o.theme)t=o.theme}})}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");if(t==="dark"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#060606")}}catch(e){}})()</script>
+
+
+
+<title>تست‌یار | تحلیل تست‌زنی</title>
+<style>
+:root{--bg:#f3f6f5;--inset:#f3f6f5;--panel:#fff;--ink:#14272a;--muted:#667a76;--line:#dde7e4;--brand:#176b5b;--accent:#176b5b;--on-brand:#fff;--brand2:#e0f1ec;--ok:#1f8a4c;--ok2:#dff3e6;--ok-solid:#1f8a4c;--bad:#c23b3b;--bad2:#fbe6e6;--bad-solid:#c23b3b;--warn:#9a6208;--warn2:#fff0d2;--shadow:0 4px 18px #14382f12;--c-learn:#176b5b;--c-solve:#2f6fb0;--c-review:#c27b2b}
+[data-theme=dark]{--bg:#090909;--inset:#1d1d1d;--panel:#151515;--ink:#e9e7e2;--muted:#8e8e89;--line:#303030;--brand:#596b3b;--accent:#a3b97b;--on-brand:#f2f3ec;--brand2:#20271a;--ok:#a3b97b;--ok2:#1f2716;--ok-solid:#596b3b;--bad:#e5726b;--bad2:#2b1414;--bad-solid:#a83232;--warn:#d6b36a;--warn2:#2a2314;--shadow:none;--c-learn:#8fa567;--c-solve:#d2cec4;--c-review:#c4504a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;font-size:14px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:11px 14px;background:var(--brand);color:var(--on-brand);font-weight:700;touch-action:manipulation}
+button.secondary{background:var(--brand2);color:var(--accent)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.danger{background:var(--bad2);color:var(--bad)}
+button:active{transform:scale(.97)}
+header{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--panel);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:19px;font-weight:900;color:var(--accent)}
+header .sub{font-size:11px;color:var(--muted)}
+.wrap{max-width:720px;margin:auto;padding:12px 14px 96px}
+body.on-timer .wrap{padding-bottom:300px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:11px 0;box-shadow:var(--shadow)}
+h2{font-size:17px;margin:2px 0 12px}h3{font-size:14px;margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:11.5px}.hint{font-size:12px;line-height:1.9;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--inset);border-radius:14px;padding:11px 12px}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:11.5px;color:var(--muted)}
+input,select,textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--inset);outline:none;font-size:15px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:70px;resize:vertical}
+.pill{border-radius:30px;padding:3px 10px;font-size:11px;background:var(--brand2);color:var(--accent);font-weight:700;white-space:nowrap;border:0}
+.pill.correct{background:var(--ok2);color:var(--ok)}.pill.wrong{background:var(--bad2);color:var(--bad)}.pill.unanswered{background:var(--inset);color:var(--muted);border:1px solid var(--line)}
+button.pill{padding:5px 12px;border-radius:30px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--inset);color:var(--muted);border:1px solid var(--line);padding:8px 12px;font-size:12.5px;border-radius:30px;font-weight:600}
+.chip.on{background:var(--brand2);color:var(--accent);border-color:var(--accent)}
+.subjects{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.subjects .chip{white-space:nowrap;flex:0 0 auto}
+details.card summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.card summary::after{content:"⌄";color:var(--muted)}details[open].card summary::after{content:"⌃"}
+details.card .fields{margin-top:12px}
+/* timer */
+.clockbox{text-align:center;padding:10px 8px 14px}
+.clock{font-variant-numeric:tabular-nums;direction:ltr;font-size:clamp(46px,15vw,72px);font-weight:900;color:var(--accent);line-height:1.15}
+.testclock{direction:ltr;font-variant-numeric:tabular-nums;font-size:26px;font-weight:800}
+.testclock-label{font-size:12px;color:var(--muted)}
+.bar{height:8px;border-radius:8px;background:var(--inset);overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
+.bar.slim{height:6px;margin-top:5px}
+.lastpanel{display:flex;flex-direction:column;gap:8px}
+.lap{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px;border-radius:13px;background:var(--inset)}
+.lap .t{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;font-weight:800;font-size:16px}
+.lap-list{display:flex;flex-direction:column;gap:7px}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:12.5px}
+.report{white-space:pre-wrap;line-height:2;background:var(--inset);padding:13px;border-radius:12px;font-size:13px}
+.verdict{border-radius:14px;padding:13px;line-height:1.9;font-weight:600}
+.verdict.real{background:var(--ok2);color:var(--ok)}.verdict.warn,.verdict.bad{background:var(--bad2);color:var(--bad)}.verdict.watch,.verdict.ok{background:var(--warn2);color:var(--warn)}.verdict.flat,.verdict.insufficient{background:var(--inset);color:var(--muted)}
+canvas{width:100%;height:190px;display:block}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:11px}
+td.n,th.n{text-align:center}
+.rb{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:12.5px}
+/* dock + nav */
+.dock{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);padding:10px 12px;z-index:7;display:none;box-shadow:0 -6px 20px #0001}
+body.on-timer .dock{display:block}
+.dock .in{max-width:720px;margin:auto;display:flex;flex-direction:column;gap:8px}
+.dock .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{font-size:22px;padding:22px 8px;border-radius:18px;font-weight:900}
+.res.ok{background:var(--ok-solid);color:var(--on-brand)}.res.no{background:var(--bad-solid);color:var(--on-brand)}
+.dock .sm{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.dock .sm button{padding:11px 4px;font-size:12.5px}
+.startbtn{font-size:22px;padding:22px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:8}
+.nav button{background:transparent;color:var(--muted);border-radius:0;padding:9px 2px 7px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px}
+.nav button .ic{font-size:19px;line-height:1.2}.nav button.active{color:var(--accent)}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:20;display:none}.sheet.open{display:block}
+.sheet .bd{position:absolute;inset:0;background:#0007}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-width:720px;margin:auto}
+.sheet h2{margin-top:0}
+.sheet .fields{margin-bottom:12px}.sheet .group{margin:12px 0}.sheet .group>label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:20px;z-index:30;display:none;max-width:90vw;text-align:center;font-weight:600}
+body.on-timer .toast{bottom:calc(250px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+
+/* ===== نسخه ۳ ===== */
+header .hpills{display:flex;gap:6px;align-items:center;margin-inline:auto 8px;min-width:0}
+.hpill{background:var(--brand2);color:var(--accent);border:1px solid var(--line);padding:4px 10px;border-radius:30px;font-size:11.5px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap;display:none}
+.nav button{font-size:10.5px}
+[data-theme=dark] header{background:linear-gradient(180deg,#171717,#121212)}
+[data-theme=dark] .card{border-color:var(--line)}
+[data-theme=dark] .stat b{color:var(--ink)}
+[data-theme=dark] .verdict.warn,[data-theme=dark] .verdict.bad{border:1px solid #5a2323}
+[data-theme=dark] .verdict.real{border:1px solid #3b4a27}
+[data-theme=dark] ::selection{background:#596b3b;color:#fff}
+.lap.s4{grid-template-columns:1fr auto auto auto}
+.starbtn{background:transparent;color:var(--muted);padding:2px 6px;font-size:21px;line-height:1;border-radius:10px;font-weight:400;border:0}
+.starbtn.on{color:#e0a82e}
+[data-theme=dark] .starbtn.on{color:#d6b36a}
+.lclock{font-size:clamp(40px,13.5vw,66px)}
+.lctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lctl .full{grid-column:1/-1}
+.lctl button{padding:16px 8px;font-size:16px;border-radius:16px}
+.tbl-wrap{overflow-x:auto}
+.tbl-wrap table{min-width:100%}
+.tbl-wrap td,.tbl-wrap th{white-space:nowrap}
+tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;margin:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+.statlink{cursor:pointer;border:1px solid var(--line);text-align:right;display:block;width:100%}
+.menuitem{display:flex;align-items:center;gap:14px;width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;margin:11px 0;text-align:right;font-weight:700}
+.menuitem .mi{font-size:26px;color:var(--accent);width:34px;text-align:center}
+.menuitem small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:2px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.jd{display:grid;grid-template-columns:1fr 1.5fr 1.2fr;gap:8px}
+.plan-card{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.plan-thumb{width:96px;height:128px;border-radius:12px;object-fit:cover;background:var(--inset);border:1px solid var(--line);display:block;cursor:zoom-in}
+.thumbph{width:96px;height:128px;border-radius:12px;background:var(--inset);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:var(--muted);padding:4px}
+.plan-card .pcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.plan-card .pcol .desc{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.plan-card .row button{padding:8px 11px;font-size:12.5px}
+.prev{max-width:100%;max-height:200px;border-radius:12px;object-fit:contain;background:var(--inset);display:block;margin:8px auto 0}
+.viewer{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
+.viewer.open{display:flex}
+.viewer .vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:#0c0c0c;color:#eee}
+.viewer .vt{min-width:0}.viewer .vt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.viewer .vt span{font-size:11.5px;color:#9a9a9a}
+.viewer .stage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+.viewer .vtools{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#0c0c0c;color:#ddd}
+.viewer button{background:#222;color:#eee;border:1px solid #383838;padding:10px 16px;font-size:16px}
+.viewer .vt2{direction:ltr;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.hint.ok{color:var(--ok)}
+.tag{display:inline-block;border-radius:30px;padding:2px 9px;font-size:11px;background:var(--inset);color:var(--muted);border:1px solid var(--line);margin:0 0 0 4px}
+.scard{cursor:pointer}
+.scard .note{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:8px;padding-top:7px;overflow-wrap:anywhere}
+
+/* ===== پوسته بصری (فقط رنگ و ظاهر) ===== */
+:root{--bg:#f4f9fd;--inset:#eef5fb;--panel:#ffffff;--ink:#0f1f3d;--muted:#5b6b86;--line:#dbe7f2;--brand:#0284c7;--accent:#0369a1;--on-brand:#ffffff;--brand2:#e4f2fc;
+--ok:#1b8a5a;--ok2:#e0f5ea;--ok-solid:#25a06b;--bad:#cf3f4a;--bad2:#fde8ea;--bad-solid:#d9525c;--warn:#8a6410;--warn2:#fdf1d6;
+--shadow:0 1px 2px #0f1f3d0d,0 8px 24px #0369a117;--c-learn:#0ea5e9;--c-solve:#34b27b;--c-review:#7cc7f0;
+--g-brand:linear-gradient(135deg,#38b6f0,#0284c7);--g-card:linear-gradient(180deg,#ffffff,#fbfdff);--ring:0 0 0 3px #0ea5e92e;--glow:0 6px 16px #0284c733;--hdr:#ffffffd9}
+[data-theme=dark]{--bg:#060606;--inset:#1b1917;--panel:#121110;--ink:#f2ede3;--muted:#9b9588;--line:#2d2a26;--brand:#b8923a;--accent:#d9b45f;--on-brand:#16110a;--brand2:#211b0f;
+--ok:#d9b45f;--ok2:#241d0e;--ok-solid:#c19a3f;--bad:#e5555e;--bad2:#2b1013;--bad-solid:#8e1b22;--warn:#c9a24a;--warn2:#241e10;
+--shadow:0 1px 0 #ffffff08 inset,0 10px 28px #000000a6;--c-learn:#d9b45f;--c-solve:#b3262d;--c-review:#8d8576;
+--g-brand:linear-gradient(135deg,#e2c27a,#a7822f);--g-card:linear-gradient(180deg,#171513,#0f0e0d);--ring:0 0 0 3px #d9b45f2e;--glow:0 6px 18px #b8923a3d;--hdr:#0c0b0af2}
+body{background:var(--bg);transition:background-color .3s,color .3s}
+[data-theme=light] body{background:radial-gradient(1200px 420px at 50% -120px,#dff0fc,transparent 70%),var(--bg);background-attachment:fixed}
+[data-theme=dark] body{background:radial-gradient(900px 380px at 50% -140px,#1d1810,transparent 70%),var(--bg);background-attachment:fixed}
+header{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+[data-theme=dark] header{background:var(--hdr);border-bottom-color:#3a3226;box-shadow:0 1px 0 #d9b45f26,0 8px 20px #0008}
+[data-theme=light] .brand{background:var(--g-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--accent)}
+[data-theme=dark] .brand{background:linear-gradient(135deg,#f0d796,#b8923a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--accent)}
+.card,.menuitem,.stat{transition:border-color .25s,box-shadow .25s,transform .25s,background-color .3s}
+.card{background:var(--g-card);border-color:var(--line)}
+[data-theme=dark] .card{border-color:#2d2a26;box-shadow:var(--shadow),0 -1px 0 #d9b45f1a inset}
+.stat{border:1px solid transparent}
+[data-theme=light] .stat{background:linear-gradient(180deg,#f3f9fe,#eaf3fb);border-color:#e1edf7}
+[data-theme=dark] .stat{background:linear-gradient(180deg,#1d1b18,#151311);border-color:#2a2622}
+[data-theme=dark] .stat b{color:#f4dfa6}
+[data-theme=light] .stat b{color:#0b4a7a}
+button{background:var(--g-brand);color:var(--on-brand);box-shadow:var(--glow);transition:transform .15s,box-shadow .25s,filter .2s,background-color .25s,border-color .25s}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--ring)}
+button.secondary,button.ghost,button.danger,.chip,.nav button,.starbtn,.pill,button.pill{box-shadow:none}
+button.secondary{background:var(--brand2);color:var(--accent);border:1px solid transparent}
+[data-theme=dark] button.secondary{border-color:#3a3020}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{border-color:var(--accent);background:var(--brand2)}
+button.danger{background:var(--bad2);color:var(--bad);border:1px solid transparent}
+[data-theme=dark] button.danger{border-color:#4a1a1e}
+button:disabled{filter:grayscale(.6) opacity(.6);box-shadow:none}
+.pill{border:1px solid transparent}
+[data-theme=dark] .pill{border-color:#3a3020}
+.pill.correct{background:var(--ok2);color:var(--ok)}.pill.wrong{background:var(--bad2);color:var(--bad)}
+[data-theme=dark] .pill.wrong{border-color:#4a1a1e}
+input,select,textarea{background:var(--inset);transition:border-color .2s,box-shadow .2s,background-color .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:var(--ring)}
+[data-theme=dark] input::placeholder,[data-theme=dark] textarea::placeholder{color:#6d675c}
+.chip{transition:all .2s}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--brand2);color:var(--accent);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+[data-theme=dark] .chip.on{background:linear-gradient(180deg,#2a2212,#1c170c);color:#ecc979}
+.clock{text-shadow:none}
+[data-theme=light] .clock,[data-theme=light] .lclock{background:linear-gradient(180deg,#1aa3e8,#0369a1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+[data-theme=dark] .clock,[data-theme=dark] .lclock{background:linear-gradient(180deg,#f3dc9c,#b8923a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px #d9b45f33)}
+.bar{background:var(--inset)}
+.bar i{background:var(--g-brand);transition:width .4s ease}
+.lap{border:1px solid transparent;transition:background-color .2s,border-color .2s}
+[data-theme=light] .lap{background:#f1f7fc;border-color:#e3eef8}
+[data-theme=dark] .lap{background:linear-gradient(180deg,#1b1917,#151311);border-color:#262320}
+.res.ok{background:linear-gradient(135deg,#34b27b,#1b8a5a);color:#fff;box-shadow:0 8px 18px #1b8a5a40}
+.res.no{background:linear-gradient(135deg,#e0606a,#c7343f);color:#fff;box-shadow:0 8px 18px #c7343f40}
+[data-theme=dark] .res.ok{background:linear-gradient(135deg,#e2c27a,#a7822f);color:#16110a;box-shadow:0 8px 20px #b8923a40}
+[data-theme=dark] .res.no{background:linear-gradient(135deg,#b3262d,#6f1318);color:#fff;box-shadow:0 8px 20px #8e1b2250}
+.verdict{border:1px solid transparent}
+.verdict.real{border-color:#bfe8d3}.verdict.warn,.verdict.bad{border-color:#f4c4c9}.verdict.watch,.verdict.ok{border-color:#f0dca4}
+[data-theme=dark] .verdict.real{border-color:#4a3c1c}[data-theme=dark] .verdict.warn,[data-theme=dark] .verdict.bad{border-color:#5a1d22}[data-theme=dark] .verdict.watch,[data-theme=dark] .verdict.ok{border-color:#4a3c1c}
+.dock{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -8px 24px #0f1f3d14}
+[data-theme=dark] .dock{border-top-color:#3a3226;box-shadow:0 -8px 28px #000c,0 -1px 0 #d9b45f22}
+.nav{background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+[data-theme=dark] .nav{border-top-color:#3a3226}
+.nav button{transition:color .2s,background-color .2s;position:relative}
+.nav button.active{background:linear-gradient(180deg,transparent,var(--brand2));box-shadow:inset 0 2px 0 var(--brand)}
+[data-theme=dark] .nav button.active{box-shadow:inset 0 2px 0 #d9b45f;background:linear-gradient(180deg,transparent,#2a2212)}
+.sheet .bd{background:#0a1530a6;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+[data-theme=dark] .sheet .bd{background:#000000c2}
+.sheet .box{background:var(--panel);box-shadow:0 -12px 40px #0f1f3d33;animation:sheetUp .28s ease both}
+[data-theme=dark] .sheet .box{border-top:1px solid #4a3c1c;box-shadow:0 -12px 40px #000}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.page.active{animation:pageIn .25s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{background:linear-gradient(135deg,#12294f,#0b1a38);color:#fff;box-shadow:0 8px 24px #0f1f3d55}
+[data-theme=dark] .toast{background:linear-gradient(135deg,#1d1a14,#0e0d0b);color:#f2ede3;border:1px solid #6b5522}
+.hpill{background:var(--brand2);color:var(--accent);border-color:var(--line)}
+[data-theme=dark] .hpill{border-color:#5a4720}
+.starbtn.on{color:#e2a31a}[data-theme=dark] .starbtn.on{color:#e2c27a;filter:drop-shadow(0 0 5px #d9b45f66)}
+.menuitem{background:var(--g-card)}
+.menuitem:hover{border-color:var(--accent)}
+.menuitem .mi{color:var(--accent)}
+[data-theme=dark] .menuitem{border-color:#2d2a26}
+.tag{background:var(--inset)}
+.plan-thumb{box-shadow:0 4px 12px #0f1f3d22}
+[data-theme=dark] .plan-thumb{box-shadow:0 4px 14px #000a;border-color:#3a3226}
+tr.tot td{border-top-color:var(--accent)}
+th{color:var(--muted)}
+[data-theme=dark] ::selection{background:#b8923a;color:#16110a}[data-theme=light] ::selection{background:#bfe3f8;color:#0f1f3d}
+.report{border:1px solid var(--line)}
+details.card summary::after{color:var(--accent)}
+.viewer{background:#030303}
+.viewer .vbar,.viewer .vtools{background:#0b0a09}
+.viewer button{background:#1c1a17;border:1px solid #3a3226;box-shadow:none;color:#f2ede3}
+@media(prefers-reduced-motion:reduce){.page.active,.sheet .box{animation:none}*{transition:none!important}}
+
+/* ===== نسخه ۴ ===== */
+#rpCanvas{height:auto;border-radius:12px;display:block;border:1px solid var(--line)}
+#lPomo{text-align:center;min-height:1.6em}
+</style>
+</head>
+<body>
+<header><div><div class="brand">تست‌یار</div><div class="sub" id="todayText"></div></div><div class="hpills" id="hpills"><button class="hpill" id="pillL" data-act="goPage" data-v="learn" aria-label="تایمر یادگیری"></button><button class="hpill" id="pillT" data-act="goPage" data-v="timer" aria-label="تایمر تست"></button></div><button class="ghost" id="themeBtn" aria-label="تغییر تم روشن و تاریک">◐</button></header>
+<main class="wrap">
+
+<section class="page active" id="home">
+ <div class="card"><div class="row between"><h2>خلاصه عملکرد</h2><span class="pill">ذخیره محلی</span></div><div class="grid" id="homeStats"></div></div>
+ <div id="goalBox"></div>
+ <div id="homeTimeBox"></div>
+ <div class="card" id="homeVerdictCard"><h3>سرعت و دقت</h3><div id="homeVerdict"></div></div>
+ <div class="card"><h3>شروع سریع با درس</h3><div class="subjects" id="homeSubjects"></div><div class="hint" style="margin-top:8px">با زدن هر درس، مستقیم به صفحه ثبت می‌روی.</div></div>
+ <div class="card"><h3>روند دقت جلسه‌ها (٪)</h3><canvas id="homeChart"></canvas></div>
+ <div class="card hidden" id="backupWarn" style="display:none"><div class="verdict watch" id="backupWarnText"></div></div>
+</section>
+
+<section class="page" id="timer">
+ <details class="card" id="setup" open>
+  <summary>تنظیمات جلسه</summary>
+  <div class="fields">
+   <div class="field full"><label>نام جلسه</label><input id="sessionName" placeholder="مثلاً حسابان - فصل تابع"></div>
+   <div class="field"><label>نوع تمرین</label><select id="sessionType"><option value="timed">آزمون زمان‌دار</option><option value="learning">تمرین آموزشی</option></select></div>
+   <div class="field"><label>مدت هدف (دقیقه)</label><input id="targetMinutes" type="number" inputmode="numeric" min="1" placeholder="۳۰"></div>
+   <div class="field full"><label>مبحث / فصل (روی تست‌های بعدی اعمال می‌شود)</label><input id="sessionTopic" placeholder="مثلاً تابع، حرکت‌شناسی، استوکیومتری"></div>
+   <div class="field"><label>جمله اول دنباله نام تست</label><input id="seqFirst" type="number" inputmode="numeric" value="1"></div>
+   <div class="field"><label>قدر نسبت</label><input id="seqDiff" type="number" inputmode="numeric" value="1"></div>
+   <div class="field full"><span class="hint" id="seqPreview"></span></div>
+  </div>
+ </details>
+ <div class="card"><div class="muted small" style="margin-bottom:6px">درس تست بعدی (می‌توانی وسط جلسه عوض کنی)</div><div class="subjects" id="subjectChips"></div></div>
+ <div class="card clockbox">
+  <div class="row between" style="margin-bottom:2px"><span class="pill" id="timerState">متوقف</span><span class="muted small" id="targetText"></span></div>
+  <div class="clock" id="clock">00:00.0</div>
+  <div class="bar slim hidden" id="targetBarWrap" style="display:none"><i id="targetBar" style="width:0"></i></div>
+  <div class="testclock-label" style="margin-top:10px" id="testLabel">تست جاری</div>
+  <div class="testclock" id="testClock">00:00.0</div>
+ </div>
+ <div class="card" id="lastCard" style="display:none"><div class="lastpanel" id="lastPanel"></div></div>
+ <div class="card"><div class="row between"><h3 style="margin:0">زمان بررسی و تصحیح</h3><b id="reviewClock" style="direction:ltr">00:00</b></div>
+  <div class="row" style="margin-top:9px"><button class="secondary" data-act="reviewStart">شروع بررسی</button><button class="ghost" data-act="reviewStop">پایان بررسی</button></div>
+  <div class="hint">به آخرین تست ثبت‌شده اضافه می‌شود و از زمان حل جداست.</div></div>
+ <div class="card"><div class="row between"><h3 style="margin:0">تست‌های این جلسه</h3><span class="muted small" id="lapCount"></span></div><div class="lap-list" id="lapList" style="margin-top:10px"></div></div>
+</section>
+
+<section class="page" id="learn">
+ <div class="card">
+  <div class="row between"><h2 style="margin:0">تایمر یادگیری و مطالعه</h2><span class="pill" id="lState">آماده</span></div>
+  <div class="hint">این تایمر کاملاً مستقل از تایمر تست‌زنی است؛ زمان مطالعه‌ی مفهومی جدا ثبت می‌شود و با زمان حل یا بررسی تست ترکیب نمی‌شود.</div>
+  <div class="subjects" id="lSubjectChips" style="margin-top:10px"></div>
+  <div class="fields" style="margin-top:12px">
+   <div class="field full"><label for="lName">نام جلسه</label><input id="lName" placeholder="مثلاً مطالعه فصل مشتق"></div>
+   <div class="field full"><label for="lTopic">مبحث مورد مطالعه</label><input id="lTopic" placeholder="مثلاً مشتق، قانون نیوتون"></div>
+  </div>
+  <div class="row" style="margin-top:12px;gap:8px"><label style="display:flex;align-items:center;gap:6px;font-weight:700"><input type="checkbox" id="lPomoOn" style="width:auto"> حالت پومودورو</label><span class="muted small">کار</span><input id="lPomoWork" inputmode="numeric" aria-label="دقیقه کار" style="width:64px;text-align:center"><span class="muted small">دقیقه · استراحت</span><input id="lPomoBreak" inputmode="numeric" aria-label="دقیقه استراحت" style="width:64px;text-align:center"><span class="muted small">دقیقه</span></div>
+  <div class="hint" id="lPomo"></div>
+  <div class="clockbox"><div class="clock lclock" id="lClock">00:00:00</div><div class="muted small" id="lStarted"></div></div>
+  <div class="lctl" id="lControls"></div>
+ </div>
+ <div class="card"><h3>مجموع زمان یادگیری هر درس</h3><div class="tbl-wrap" id="lTotals"></div></div>
+ <div class="card"><div class="row between"><h3 style="margin:0">تاریخچه جلسات یادگیری</h3><button class="secondary" data-act="lAdd">+ ثبت دستی</button></div>
+  <div class="field" style="margin-top:10px"><label for="lFilter">فیلتر درس</label><select id="lFilter"></select></div>
+  <div id="lHistory" style="margin-top:10px"></div></div>
+</section>
+
+<section class="page" id="sessions">
+ <div class="card"><h2>جلسات ذخیره‌شده</h2>
+  <div class="fields">
+   <div class="field"><label>درس</label><select id="fSubject"></select></div>
+   <div class="field"><label>بازه</label><select id="fRange"><option value="0">همه</option><option value="7">۷ روز اخیر</option><option value="30">۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option></select></div>
+   <div class="field full"><label>جست‌وجو در نام و مبحث</label><input id="fText" placeholder="مثلاً تابع"></div>
+  </div></div>
+ <div id="sessionList"></div>
+</section>
+
+<section class="page" id="analysis">
+ <div class="card"><h2>تحلیل عملکرد</h2>
+  <div class="fields">
+   <div class="field"><label>درس</label><select id="aSubject"></select></div>
+   <div class="field"><label>بازه</label><select id="aRange"><option value="0">همه زمان‌ها</option><option value="7">۷ روز اخیر</option><option value="30">۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option></select></div>
+   <div class="field full"><label>نوع جلسه</label><select id="aType"><option value="">آموزشی و زمان‌دار</option><option value="timed">فقط آزمون زمان‌دار</option><option value="learning">فقط تمرین آموزشی</option></select></div>
+  </div>
+  <div class="grid" id="aStats" style="margin-top:12px"></div></div>
+ <div class="card"><h3>پیش‌بینی آزمون</h3><div class="fields"><div class="field"><label for="pxMin">مدت آزمون (دقیقه)</label><input id="pxMin" inputmode="numeric" value="90"></div><div class="field"><label for="pxQ">تعداد تست</label><input id="pxQ" inputmode="numeric" value="40"></div></div><div id="pxOut" style="margin-top:10px"></div></div>
+ <div class="card"><h3>زمان مطالعه — سه شاخص مستقل</h3><div class="grid" id="aTimeStats"></div><div class="hint" id="aTimeNote" style="margin-top:8px"></div></div>
+ <div class="card"><h3>بازه‌ی روند</h3><div class="chips" id="aPeriod"></div></div>
+ <div class="card"><h3>زمان یادگیری و مطالعه</h3><canvas id="cLearn" role="img" aria-label="نمودار زمان یادگیری"></canvas></div>
+ <div class="card"><h3>زمان حل تست</h3><canvas id="cSolve" role="img" aria-label="نمودار زمان حل تست"></canvas></div>
+ <div class="card"><h3>زمان بررسی و تصحیح</h3><canvas id="cReview" role="img" aria-label="نمودار زمان بررسی"></canvas></div>
+ <div class="card"><h3>مجموع زمان مفید (انباشته)</h3><div class="legend"><span><i style="background:var(--c-learn)"></i>یادگیری</span><span><i style="background:var(--c-solve)"></i>حل تست</span><span><i style="background:var(--c-review)"></i>بررسی</span></div><canvas id="cUseful" role="img" aria-label="نمودار مجموع زمان مفید"></canvas></div>
+ <div class="card"><h3>مقایسه با دوره‌ی قبل</h3><div id="aCompare"></div></div>
+ <div class="card"><h3>آیا واقعاً پیشرفت کرده‌ای؟</h3><div id="aVerdict"></div><div id="aVerdictNums" class="hint"></div></div>
+ <div class="card"><h3>دقت در هر جلسه (٪)</h3><canvas id="cAcc"></canvas></div>
+ <div class="card"><h3>میانگین زمان هر تست در هر جلسه (ثانیه)</h3><canvas id="cTime"></canvas></div>
+ <div class="card"><h3>مقایسه درس‌ها</h3><div id="aSubjects"></div></div>
+ <div class="card"><h3>خواندن سؤال در برابر حل</h3><div id="aReading"></div></div>
+ <div class="card"><h3>تست‌های غیرعادی و وقت‌گیر</h3><div id="aOutliers"></div></div>
+ <div class="card"><h3>علت‌های اشتباه</h3><div id="aReasons"></div></div>
+ <div class="card"><h3>روند پیشرفت مبحث‌ها</h3><div id="aTopics"></div></div>
+ <div class="card"><h3>گزارش هوشمند آخرین جلسه</h3><div class="report" id="aReport"></div></div>
+</section>
+
+<section class="page" id="data">
+ <div class="row" style="margin-top:4px"><button class="ghost" data-act="goMore">‹ بازگشت</button></div>
+ <div class="card"><h2>مدیریت داده‌ها</h2>
+  <p class="hint">همه‌چیز فقط روی همین گوشی ذخیره می‌شود. پاک‌کردن اطلاعات مرورگر یا حذف برنامه، داده‌ها را از بین می‌برد؛ پس مرتب پشتیبان JSON بگیر.</p>
+  <div class="verdict flat" id="backupInfo" style="margin-bottom:12px"></div>
+  <div class="row"><button data-act="exportJson">پشتیبان JSON</button><button class="secondary" data-act="exportCsv">CSV تست‌ها</button><button class="secondary" data-act="exportLearnCsv">CSV یادگیری</button></div>
+  <div class="hint" id="dataCounts" style="margin-top:10px"></div>
+  <div class="field" style="margin-top:14px"><label>بازیابی از پشتیبان JSON (ادغام امن؛ بدون حذف یا تکرار)</label><input id="importFile" type="file" accept=".json,application/json"></div>
+  <h3 style="margin-top:20px">تصاویر برنامه‌های مطالعاتی</h3>
+  <div class="hint">عکس‌ها داخل فایل JSON نیستند (حجمشان زیاد است). برای آن‌ها پشتیبان جداگانه‌ی ZIP بگیر؛ این فایل با هر مدیر فایل قابل باز شدن است.</div>
+  <div class="verdict flat" id="imgInfo" style="margin:8px 0"></div>
+  <div class="row"><button class="secondary" data-act="exportImages">پشتیبان تصاویر (ZIP)</button></div>
+  <div class="field" style="margin-top:12px"><label>بازیابی تصاویر از ZIP</label><input id="importImgFile" type="file" accept=".zip,application/zip"></div>
+  <div class="row" style="margin-top:14px"><button class="ghost" id="themeToggle">تم روشن / تاریک</button><button class="secondary" id="installBtn" style="display:none">نصب برنامه</button><button class="danger" data-act="clearAll">حذف همه اطلاعات</button></div>
+ </div>
+ <div class="card"><h3>درباره محاسبات</h3><div class="hint">زمان هر تست برابر اختلاف زمان لپ با لپ قبلی است و جمع زمان تست‌ها همیشه برابر زمان جلسه می‌شود. ساعت بر پایه زمان سیستم است تا با قفل‌شدن صفحه عقب نیفتد. دقت = صحیح ÷ (صحیح + غلط)؛ تست‌های «نزده» در دقت حساب نمی‌شوند. تست غیرعادی با میانه و MAD هر درس تشخیص داده می‌شود. وقتی سرعت زیاد شود ولی دقت افت کند، برنامه آن را «پیشرفت» نمی‌داند.</div></div>
+ <div class="card"><h3>درباره‌ی سه شاخص زمان</h3><div class="hint">«زمان یادگیری» از تایمر مطالعه می‌آید، «زمان حل تست» از جمع زمان تست‌ها و «زمان بررسی» از زمان‌های بررسی و تصحیح. این سه کاملاً جدا حساب می‌شوند و فقط «مجموع زمان مفید» جمع آن‌هاست.</div></div>
+ <div class="card"><h3>وضعیت ذخیره‌سازی</h3><div class="hint" id="storageInfo">در حال بررسی…</div></div>
+</section>
+
+<section class="page" id="more">
+ <button class="menuitem" data-act="goPage" data-v="stars"><span class="mi">★</span><span>سؤالات جالب<small id="moreStars"></small></span></button>
+ <button class="menuitem" data-act="goPage" data-v="plans"><span class="mi">▦</span><span>برنامه‌های مطالعاتی<small id="morePlans"></small></span></button>
+ <button class="menuitem" data-act="goPage" data-v="search"><span class="mi">⌕</span><span>جست‌وجو<small>جلسات، تست‌ها، یادگیری، سؤالات جالب و برنامه‌ها</small></span></button>
+ <button class="menuitem" data-act="goPage" data-v="report"><span class="mi">▥</span><span>گزارش هفتگی<small>تصویر یا PDF برای ارسال به مشاور</small></span></button>
+ <button class="menuitem" data-act="goPage" data-v="data"><span class="mi">⚙</span><span>اطلاعات و پشتیبان‌گیری<small>پشتیبان JSON، تصاویر، بازیابی، تم</small></span></button>
+</section>
+
+<section class="page" id="stars">
+ <div class="row" style="margin-top:4px"><button class="ghost" data-act="goMore">‹ بازگشت</button></div>
+ <div class="card"><div class="row between"><h2 style="margin:0">سؤالات جالب ★</h2><span class="pill" id="starCount"></span></div>
+  <div class="subjects" id="starChips" style="margin-top:10px"></div>
+  <div class="fields" style="margin-top:10px">
+   <div class="field full"><label for="starQ">جست‌وجو (مبحث، شماره سؤال، منبع)</label><input id="starQ" placeholder="مثلاً مشتق یا ۱۲"></div>
+   <div class="field full"><label for="starSort">مرتب‌سازی</label><select id="starSort"><option value="new">تاریخ (جدیدترین)</option><option value="old">تاریخ (قدیمی‌ترین)</option><option value="subject">درس</option><option value="diff">سختی (سخت‌ترین اول)</option></select></div>
+  </div></div>
+ <div id="starList"></div>
+</section>
+
+<section class="page" id="plans">
+ <div class="row" style="margin-top:4px"><button class="ghost" data-act="goMore">‹ بازگشت</button></div>
+ <div class="card"><div class="row between"><h2 style="margin:0">برنامه‌های مطالعاتی</h2><span class="pill" id="plCount"></span></div>
+  <div class="row" style="margin-top:10px"><button data-act="planNew" style="flex:1">+ برنامه جدید (عکس)</button></div>
+  <div class="subjects" id="plChips" style="margin-top:10px"></div>
+  <div class="field" style="margin-top:10px"><label for="plSort">مرتب‌سازی</label><select id="plSort"><option value="active">فعال‌ها اول</option><option value="new">جدیدترین</option><option value="old">قدیمی‌ترین</option></select></div>
+ </div>
+ <div id="plList"></div>
+</section>
+
+<section class="page" id="search">
+ <div class="row" style="margin-top:4px"><button class="ghost" data-act="goMore">‹ بازگشت</button></div>
+ <div class="card"><h2 style="margin:0 0 10px">جست‌وجو</h2><input id="gsQ" placeholder="نام جلسه، مبحث، منبع، یادداشت…" autocomplete="off"><div class="hint" id="gsInfo" style="margin-top:6px"></div></div>
+ <div id="gsList"></div>
+</section>
+
+<section class="page" id="report">
+ <div class="row" style="margin-top:4px"><button class="ghost" data-act="goMore">‹ بازگشت</button></div>
+ <div class="card"><h2 style="margin:0 0 10px">گزارش هفتگی</h2><div class="chips" id="rpChips"></div><div class="hint" style="margin-top:8px">گزارش آماده‌ی ارسال برای مشاور یا خانواده؛ هفته از شنبه شروع می‌شود.</div></div>
+ <div class="card" style="padding:10px"><canvas id="rpCanvas" role="img" aria-label="پیش‌نمایش گزارش هفتگی"></canvas></div>
+ <div class="row"><button data-act="rpShare" style="flex:1">اشتراک / ذخیره تصویر</button><button class="secondary" data-act="rpPdf">PDF</button></div>
+</section>
+</main>
+
+<div class="dock" id="dock"><div class="in" id="dockIn"></div></div>
+<nav class="nav" id="nav">
+ <button data-page="home" class="active"><span class="ic">⌂</span>خانه</button>
+ <button data-page="timer"><span class="ic">⏱</span>ثبت تست</button>
+ <button data-page="learn"><span class="ic">✎</span>یادگیری</button>
+ <button data-page="sessions"><span class="ic">☰</span>جلسات</button>
+ <button data-page="analysis"><span class="ic">▤</span>تحلیل</button>
+ <button data-page="more"><span class="ic">⋯</span>بیشتر</button>
+</nav>
+<div class="sheet" id="sheet"><div class="bd" data-act="closeSheet"></div><div class="box"><div class="row between"><h2 id="sheetTitle"></h2><button class="ghost" data-act="closeSheet" aria-label="بستن">✕</button></div><div id="sheetBody"></div></div></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="نمایش عکس برنامه"><div class="vbar"><div class="vt"><b id="vTitle"></b><span id="vSub"></span></div><button data-act="vClose" aria-label="بستن">✕</button></div><div class="stage" id="vStage"><img id="vImg" alt="" draggable="false"></div><div class="vtools"><button data-act="vZoomOut" aria-label="کوچک‌نمایی">−</button><span class="vt2" id="vPct">۱۰۰٪</span><button data-act="vZoomIn" aria-label="بزرگ‌نمایی">+</button><button data-act="vReset">اندازه اصلی</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>/* تست‌یار — هسته منطق (بدون وابستگی به DOM). هم در مرورگر و هم در Node (برای آزمون) اجرا می‌شود. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.Core = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  const SUBJECTS = ["حسابان", "گسسته و آمار", "هندسه", "فیزیک", "شیمی"];
+  const SUBJECT_SHORT = ["حسابان", "گسسته", "هندسه", "فیزیک", "شیمی"];
+  const REASONS = ["علمی", "محاسباتی", "درک صورت سؤال", "انتخاب روش اشتباه", "بی‌دقتی", "سایر موارد"];
+  const DIFFICULTIES = ["آسان", "متوسط", "سخت", "خیلی سخت"];
+  const RESULTS = ["correct", "wrong", "unanswered"];
+  const RESULT_FA = { correct: "صحیح", wrong: "غلط", unanswered: "نزده" };
+
+  /* ---------- زمان ---------- */
+  // زمان سپری‌شده = مقدار ذخیره‌شده + (الان - لحظه شروع). اگر ساعت گوشی به عقب برود، منفی نمی‌شود.
+  function elapsedAt(acc, startWall, nowWall) {
+    return (acc || 0) + (startWall == null ? 0 : Math.max(0, nowWall - startWall));
+  }
+  function fmt(ms, dec) {
+    if (dec === undefined) dec = true;
+    const x = Math.max(0, Number(ms) || 0);
+    const t = Math.floor(x / 1000), m = Math.floor(t / 60), s = t % 60, ds = Math.floor((x % 1000) / 100);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + (dec ? "." + ds : "");
+  }
+  function seqNumber(first, diff, idx) { return first + idx * diff; }
+  function splitTimes(cumulative) { let p = 0; return cumulative.map(t => { const x = t - p; p = t; return x; }); }
+
+  /* ---------- آمار پایه ---------- */
+  function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0; }
+  function median(a) {
+    if (!a.length) return 0;
+    const b = a.slice().sort((x, y) => x - y), m = Math.floor(b.length / 2);
+    return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2;
+  }
+  function mad(a) { const m = median(a); return median(a.map(x => Math.abs(x - m))); }
+  function pct(a, b) { return b ? (100 * a) / b : 0; }
+  const validTime = l => Number.isFinite(l.solveMs) && l.solveMs > 0;
+  const answered = laps => laps.filter(l => l.result === "correct" || l.result === "wrong");
+  // دقت = صحیح / (صحیح + غلط). اگر پاسخی نباشد null (نه صفر) تا با «۰٪» اشتباه گرفته نشود.
+  function accuracy(laps) {
+    const a = answered(laps);
+    return a.length ? (100 * a.filter(l => l.result === "correct").length) / a.length : null;
+  }
+  function timeStats(laps) {
+    const t = laps.filter(validTime).map(l => l.solveMs);
+    return { n: t.length, avg: mean(t), med: median(t), min: t.length ? Math.min.apply(null, t) : 0, max: t.length ? Math.max.apply(null, t) : 0, total: t.reduce((x, y) => x + y, 0) };
+  }
+  // تعداد تست صحیح در هر دقیقه‌ی زمان حل: معیار ترکیبی سرعت و دقت
+  function correctPerMinute(laps) {
+    const st = timeStats(laps);
+    return st.total ? laps.filter(l => l.result === "correct" && validTime(l)).length / (st.total / 60000) : 0;
+  }
+  function compareCorrectWrong(laps) {
+    const c = laps.filter(l => l.result === "correct" && validTime(l)).map(l => l.solveMs);
+    const w = laps.filter(l => l.result === "wrong" && validTime(l)).map(l => l.solveMs);
+    return { correctAvg: mean(c), wrongAvg: mean(w), nCorrect: c.length, nWrong: w.length };
+  }
+  function readingStats(laps) {
+    const r = laps.filter(l => l.readingMs > 0 && validTime(l));
+    return {
+      n: r.length,
+      avgReading: mean(r.map(l => l.readingMs)),
+      avgSolve: mean(r.map(l => Math.max(0, l.solveMs - l.readingMs))),
+      share: r.length ? mean(r.map(l => Math.min(1, l.readingMs / l.solveMs))) * 100 : 0,
+      coverage: laps.length ? pct(r.length, laps.length) : 0
+    };
+  }
+  function reasonCounts(laps) {
+    const o = {};
+    laps.filter(l => l.result === "wrong").forEach(l => { const r = l.reason || "نامشخص"; o[r] = (o[r] || 0) + 1; });
+    return Object.entries(o).sort((a, b) => b[1] - a[1]);
+  }
+
+  /* ---------- جلسه و لپ ---------- */
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
+  function newSession(o) {
+    o = o || {};
+    return {
+      id: uid(), name: o.name || "جلسه تمرین", type: o.type || "timed", subject: o.subject || SUBJECTS[0],
+      topic: o.topic || "", targetMinutes: o.targetMinutes || null, date: o.date || Date.now(),
+      durationMs: 0, reviewMs: 0, laps: [], lastCumMs: 0, seqFirst: Number.isFinite(o.seqFirst) ? o.seqFirst : 1,
+      seqDiff: Number.isFinite(o.seqDiff) ? o.seqDiff : 1, seqIdx: 0, pendingReadingMs: 0
+    };
+  }
+  // ثبت یک تست در لحظه‌ی cumMs (زمان تجمعی جلسه). زمان واقعی تست = اختلاف با لپ قبلی.
+  function addLap(s, cumMs, o) {
+    o = o || {};
+    const solve = Math.max(0, cumMs - (s.lastCumMs || 0));
+    const number = seqNumber(s.seqFirst, s.seqDiff, s.seqIdx);
+    const reading = Math.min(s.pendingReadingMs || 0, solve);
+    const lap = {
+      id: uid(), number, name: "تست " + number, subject: o.subject || s.subject, topic: o.topic != null ? o.topic : s.topic,
+      splitMs: solve, cumulativeMs: cumMs, solveMs: solve, readingMs: reading, reviewMs: 0,
+      result: RESULTS.includes(o.result) ? o.result : "unanswered", difficulty: "", reason: "", source: "", note: "", createdAt: Date.now()
+    };
+    s.laps.push(lap); s.lastCumMs = cumMs; s.seqIdx++; s.pendingReadingMs = 0;
+    return lap;
+  }
+  // علامت‌گذاری پایان خواندن صورت سؤال برای تست جاری
+  function markReading(s, cumMs) { s.pendingReadingMs = Math.max(0, cumMs - (s.lastCumMs || 0)); return s.pendingReadingMs; }
+  // بازگرداندن آخرین لپ: زمان آن به تست بعدی برمی‌گردد (برای اشتباه لمسی)
+  function undoLast(s) {
+    const l = s.laps.pop();
+    if (!l) return null;
+    s.lastCumMs = l.cumulativeMs - l.solveMs; s.seqIdx = Math.max(0, s.seqIdx - 1); s.pendingReadingMs = l.readingMs || 0;
+    return l;
+  }
+  function sessionSubjects(s) {
+    const set = []; (s.laps || []).forEach(l => { const x = l.subject || s.subject; if (!set.includes(x)) set.push(x); });
+    return set.length ? set : [s.subject];
+  }
+  function flatLaps(sessions) {
+    const out = [];
+    sessions.slice().sort((a, b) => a.date - b.date).forEach(s => (s.laps || []).forEach((l, i) =>
+      out.push(Object.assign({}, l, { subject: l.subject || s.subject, topic: l.topic != null && l.topic !== "" ? l.topic : s.topic, sessionId: s.id, sessionDate: s.date, sessionType: s.type, order: i }))));
+    return out;
+  }
+
+  /* ---------- تشخیص تست‌های غیرعادی/وقت‌گیر ---------- */
+  // مبنا: میانه همان درس. اگر MAD معنادار باشد z تعدیل‌شده > ۳٫۵ و حداقل ۱٫۵ برابر میانه؛ در غیر این صورت ≥ ۲ برابر میانه.
+  function outliers(laps) {
+    const groups = {};
+    laps.filter(validTime).forEach(l => { (groups[l.subject] = groups[l.subject] || []).push(l); });
+    const res = [];
+    Object.keys(groups).forEach(k => {
+      const g = groups[k]; if (g.length < 3) return;
+      const t = g.map(l => l.solveMs), med = median(t), m = mad(t);
+      g.forEach(l => {
+        const ratio = l.solveMs / med;
+        let flag;
+        if (m > 0 && g.length >= 5) flag = (0.6745 * (l.solveMs - med)) / m > 3.5 && ratio >= 1.5;
+        else flag = ratio >= 2;
+        if (flag) res.push({ lap: l, ratio, median: med });
+      });
+    });
+    return res.sort((a, b) => b.ratio - a.ratio);
+  }
+
+  /* ---------- رابطه سرعت و دقت ---------- */
+  // لپ‌ها را زمانی مرتب می‌کند و نیمه‌ی اول را با نیمه‌ی دوم مقایسه می‌کند.
+  function speedAccuracy(laps, minAnswered) {
+    minAnswered = minAnswered || 12;
+    const ls = laps.slice().sort((a, b) => a.sessionDate - b.sessionDate || a.order - b.order);
+    const ans = answered(ls);
+    if (ans.length < minAnswered) return { kind: "insufficient", text: "برای قضاوت درباره سرعت و دقت دست‌کم " + minAnswered + " تست نتیجه‌دار لازم است (الان " + ans.length + ").", need: minAnswered, have: ans.length };
+    const mid = Math.floor(ls.length / 2), prev = ls.slice(0, mid), rec = ls.slice(mid);
+    const pa = accuracy(prev), ra = accuracy(rec), pt = timeStats(prev).avg, rt = timeStats(rec).avg;
+    if (pa == null || ra == null || !pt || !rt) return { kind: "insufficient", text: "داده نیمه اول یا دوم برای مقایسه کافی نیست.", need: minAnswered, have: ans.length };
+    const speed = (pt - rt) / pt * 100; // مثبت = سریع‌تر
+    const dAcc = ra - pa;                // نقطه درصدی
+    const base = { speed, dAcc, prev: { acc: pa, avg: pt, cpm: correctPerMinute(prev) }, rec: { acc: ra, avg: rt, cpm: correctPerMinute(rec) } };
+    const fast = speed >= 8, slow = speed <= -8;
+    let kind, text;
+    if (fast && dAcc <= -5) { kind = "warn"; text = "سرعت " + Math.round(speed) + "٪ بیشتر شده اما دقت " + Math.round(-dAcc) + " واحد درصد افت کرده است. این پیشرفت حساب نمی‌شود؛ سرعت را نگه دار و اول دقت را برگردان."; }
+    else if (fast && dAcc < -2) { kind = "watch"; text = "سرعت بیشتر شده ولی دقت کمی افت کرده (" + Math.round(-dAcc) + " واحد). هنوز پیشرفت قطعی نیست؛ چند جلسه دیگر دقت را زیر نظر بگیر."; }
+    else if (fast) { kind = "real"; text = "پیشرفت واقعی: تست‌ها " + Math.round(speed) + "٪ سریع‌تر حل می‌شوند و دقت حفظ شده یا بهتر شده است."; }
+    else if (!slow && dAcc >= 5) { kind = "real"; text = "دقت " + Math.round(dAcc) + " واحد بهتر شده و سرعت تقریباً ثابت مانده است."; }
+    else if (slow && dAcc >= 5) { kind = "ok"; text = "دقت بالا رفته ولی زمان هر تست بیشتر شده؛ در مرحله یادگیری طبیعی است، بعداً روی سرعت کار کن."; }
+    else if (slow && dAcc <= -5) { kind = "bad"; text = "هم کندتر شده‌ای و هم دقت افت کرده است. تمرین آموزشی روی مباحث ضعیف پیشنهاد می‌شود."; }
+    else { kind = "flat"; text = "تغییر معناداری در سرعت یا دقت دیده نمی‌شود."; }
+    return Object.assign({ kind, text }, base);
+  }
+
+  // پیشرفت هر مبحث: مقایسه نیمه اول و دوم تست‌های همان مبحث
+  function topicProgress(laps, minN) {
+    minN = minN || 6;
+    const groups = {};
+    laps.forEach(l => { const t = (l.topic || "").trim(); if (!t) return; const k = l.subject + "|" + t; (groups[k] = groups[k] || { subject: l.subject, topic: t, laps: [] }).laps.push(l); });
+    return Object.values(groups).map(g => {
+      const ls = g.laps.sort((a, b) => a.sessionDate - b.sessionDate || a.order - b.order);
+      const out = { subject: g.subject, topic: g.topic, n: ls.length, acc: accuracy(ls), avg: timeStats(ls).avg, trend: "insufficient", dAcc: null, speed: null };
+      if (ls.length >= minN) {
+        const h = Math.floor(ls.length / 2), a = ls.slice(0, h), b = ls.slice(h), aa = accuracy(a), ba = accuracy(b), at = timeStats(a).avg, bt = timeStats(b).avg;
+        if (aa != null && ba != null && at && bt) {
+          out.dAcc = ba - aa; out.speed = (at - bt) / at * 100;
+          out.trend = out.dAcc >= 5 ? (out.speed > -8 ? "up" : "up-slow") : out.dAcc <= -5 ? "down" : out.speed >= 8 && out.dAcc >= -2 ? "up" : "flat";
+        }
+      }
+      return out;
+    }).sort((x, y) => y.n - x.n);
+  }
+
+  function subjectSummary(laps) {
+    return SUBJECTS.map(s => {
+      const l = laps.filter(x => x.subject === s), t = timeStats(l);
+      return { subject: s, n: l.length, acc: accuracy(l), avg: t.avg, cpm: correctPerMinute(l) };
+    });
+  }
+
+  /* ---------- گزارش جلسه ---------- */
+  const ADVICE = {
+    "علمی": "مبحث‌های غلط را از جزوه/درسنامه مرور کن و سپس همان نوع تست را دوباره بزن.",
+    "محاسباتی": "محاسبه را مرحله‌به‌مرحله و خوانا بنویس و پیش از انتخاب گزینه یک بررسی سریع انجام بده.",
+    "درک صورت سؤال": "پیش از حل، معلوم‌ها و خواسته را زیر سؤال علامت بزن؛ زمان خواندن را هم ثبت کن.",
+    "انتخاب روش اشتباه": "پس از هر تست غلط، روش درست را کنار روش خودت بنویس و نشانه تشخیص آن روش را یادداشت کن.",
+    "بی‌دقتی": "سرعت را موقتاً ۱۰ تا ۱۵٪ کم کن و پیش از زدن گزینه یک بار صورت سؤال را دوباره نگاه کن."
+  };
+  function makeReport(s, allSessions, f) {
+    f = f || {}; const fa = f.fa || (n => String(n)), fd = f.date || (d => String(new Date(d).toISOString().slice(0, 10)));
+    const R = (n, d) => fa(Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0));
+    const accTxt = v => (v == null ? "—" : R(v, 1) + "٪");
+    const laps = flatLaps([s]);
+    if (!laps.length) return "این جلسه هنوز تستی ندارد.";
+    const ans = answered(laps), ok = laps.filter(l => l.result === "correct"), bad = laps.filter(l => l.result === "wrong"), st = timeStats(laps), cw = compareCorrectWrong(laps);
+    const out = [];
+    out.push("◼ خلاصه عملکرد");
+    out.push(s.name + " | " + sessionSubjects(s).join("، ") + " | " + (s.type === "timed" ? "آزمون زمان‌دار" : "تمرین آموزشی") + " | " + fd(s.date));
+    out.push("تست: " + fa(laps.length) + " (صحیح " + fa(ok.length) + "، غلط " + fa(bad.length) + "، نزده " + fa(laps.length - ans.length) + ")");
+    out.push("دقت پاسخ‌ها: " + accTxt(accuracy(laps)) + " | میانگین زمان: " + fmt(st.avg) + " | میانه: " + fmt(st.med) + " | سریع‌ترین: " + fmt(st.min) + " | کندترین: " + fmt(st.max));
+    if (cw.nCorrect && cw.nWrong) out.push("میانگین زمان صحیح‌ها " + fmt(cw.correctAvg) + " در برابر غلط‌ها " + fmt(cw.wrongAvg) + (cw.wrongAvg < cw.correctAvg * 0.8 ? " ← غلط‌ها سریع‌تر زده شده‌اند؛ احتمال عجله." : cw.wrongAvg > cw.correctAvg * 1.2 ? " ← غلط‌ها زمان بیشتری گرفته‌اند؛ احتمال ضعف مفهومی." : "."));
+    out.push("");
+    out.push("◼ نقاط قوت");
+    const strengths = [];
+    sessionSubjects(s).forEach(sub => {
+      const g = laps.filter(l => l.subject === sub), a = accuracy(g);
+      if (answered(g).length >= 3 && a != null && a >= 70) strengths.push("دقت " + sub + " " + accTxt(a));
+    });
+    const tp = topicProgress(laps, 3).filter(t => t.acc != null && t.acc >= 75 && t.n >= 3);
+    tp.slice(0, 2).forEach(t => strengths.push("مبحث «" + t.topic + "» (" + accTxt(t.acc) + ")"));
+    const fastOk = ok.filter(validTime).filter(l => l.solveMs <= st.med).length;
+    if (ok.length >= 3 && fastOk >= ok.length / 2) strengths.push("بیشتر پاسخ‌های صحیح در زمان کمتر از میانه آمده‌اند");
+    out.push(strengths.length ? strengths.map(x => "• " + x).join("\n") : "• هنوز نقطه قوت قابل اتکا نیست (داده نتیجه‌دار کم است).");
+    out.push("");
+    out.push("◼ تست‌های وقت‌گیر");
+    const base = allSessions ? flatLaps(allSessions.filter(x => x.id !== s.id && x.date <= s.date)) : [];
+    const ol = outliers(laps.concat(base)).filter(o => o.lap.sessionId === s.id);
+    out.push(ol.length ? ol.slice(0, 6).map(o => "• " + o.lap.name + " (" + o.lap.subject + "): " + fmt(o.lap.solveMs) + "، " + R(o.ratio, 1) + " برابر میانه" + (o.lap.result === "wrong" ? "، غلط" : o.lap.result === "correct" ? "، صحیح" : "")).join("\n") : "• تست غیرعادی‌ای نسبت به میانه درس‌ها دیده نشد.");
+    out.push("");
+    out.push("◼ علت‌های پرتکرار اشتباه");
+    const rc = reasonCounts(laps);
+    out.push(rc.length ? rc.slice(0, 3).map(([r, n]) => "• " + r + ": " + fa(n) + " بار").join("\n") : "• تست غلطی ثبت نشده است.");
+    const unk = bad.filter(l => !l.reason).length;
+    if (unk) out.push("(برای " + fa(unk) + " تست غلط علت ثبت نشده؛ ثبتش تحلیل را دقیق‌تر می‌کند.)");
+    out.push("");
+    out.push("◼ مقایسه با جلسات قبلی همان درس");
+    const prior = allSessions ? flatLaps(allSessions.filter(x => x.id !== s.id && x.date < s.date)) : [];
+    const cmp = [];
+    sessionSubjects(s).forEach(sub => {
+      const now = laps.filter(l => l.subject === sub), pr = prior.filter(l => l.subject === sub);
+      if (!pr.length) { cmp.push("• " + sub + ": جلسه قبلی برای مقایسه نیست."); return; }
+      const a1 = accuracy(now), a0 = accuracy(pr), t1 = timeStats(now).avg, t0 = timeStats(pr).avg;
+      let line = "• " + sub + ": دقت " + accTxt(a0) + " ← " + accTxt(a1) + "، میانگین زمان " + fmt(t0, false) + " ← " + fmt(t1, false);
+      if (a0 != null && a1 != null && t0 && t1) {
+        const sp = (t0 - t1) / t0 * 100, da = a1 - a0;
+        line += sp >= 8 && da <= -5 ? " ← سریع‌تر ولی دقیق‌تر نشده؛ پیشرفت حساب نمی‌شود." : sp >= 8 && da >= -2 ? " ← پیشرفت واقعی." : da >= 5 ? " ← دقت بهتر شد." : da <= -5 ? " ← دقت افت کرد." : "";
+      }
+      cmp.push(line);
+    });
+    out.push(cmp.join("\n"));
+    out.push("");
+    out.push("◼ پیشنهاد تمرین بعدی");
+    const sug = [];
+    const bySub = sessionSubjects(s).map(sub => ({ sub, bad: bad.filter(l => l.subject === sub).length })).sort((a, b) => b.bad - a.bad)[0];
+    const badTopics = {}; bad.forEach(l => { if (l.topic) badTopics[l.topic] = (badTopics[l.topic] || 0) + 1; });
+    const worstTopic = Object.entries(badTopics).sort((a, b) => b[1] - a[1])[0];
+    if (bad.length) sug.push(fa(bad.length) + " تست غلط را بدون زمان‌گیری دوباره حل کن و علتش را ثبت کن.");
+    if (worstTopic) sug.push("یک بازه ۳۰ دقیقه‌ای از مبحث «" + worstTopic[0] + "» (" + fa(worstTopic[1]) + " غلط) بزن.");
+    else if (bySub && bySub.bad) sug.push("یک بازه ۳۰ دقیقه‌ای از " + bySub.sub + " بزن و مبحث هر تست را ثبت کن.");
+    if (rc[0] && ADVICE[rc[0][0]]) sug.push("برای «" + rc[0][0] + "»: " + ADVICE[rc[0][0]]);
+    if (ol.length) sug.push("برای تست‌های وقت‌گیر سقف زمانی بگذار (حدود " + fmt(st.med * 1.5, false) + ")؛ بعد از آن علامت بزن و برو بعدی.");
+    if (!sug.length) sug.push("یک بازه ۳۰ دقیقه‌ای از مبحث سخت‌تر بزن و نتیجه، علت خطا و زمان خواندن هر تست را ثبت کن.");
+    out.push(sug.map((x, i) => fa(i + 1) + ") " + x).join("\n"));
+    out.push("");
+    out.push("یادآوری: افزایش سرعت فقط وقتی پیشرفت است که دقت حفظ شود.");
+    return out.join("\n");
+  }
+
+  /* ---------- پشتیبان و CSV ---------- */
+  function num(v, d) { const x = Number(v); return Number.isFinite(x) ? x : d; }
+  function normalizeLap(l) {
+    return {
+      id: String(l.id || uid()), number: num(l.number, 0), name: String(l.name || ""), subject: SUBJECTS.includes(l.subject) ? l.subject : (l.subject ? String(l.subject) : ""),
+      topic: String(l.topic || ""), splitMs: Math.max(0, num(l.splitMs, num(l.solveMs, 0))), cumulativeMs: Math.max(0, num(l.cumulativeMs, 0)),
+      solveMs: Math.max(0, num(l.solveMs, 0)), readingMs: Math.max(0, num(l.readingMs, 0)), reviewMs: Math.max(0, num(l.reviewMs, 0)),
+      result: RESULTS.includes(l.result) ? l.result : "unanswered", difficulty: String(l.difficulty || ""), reason: String(l.reason || ""),
+      source: String(l.source || ""), note: String(l.note || ""), createdAt: num(l.createdAt, 0)
+    };
+  }
+  function normalizeSession(s) {
+    const o = newSession({ name: s.name, type: s.type === "learning" ? "learning" : "timed", subject: s.subject, topic: s.topic, date: num(s.date, Date.now()), seqFirst: num(s.seqFirst, 1), seqDiff: num(s.seqDiff, 1) });
+    o.id = String(s.id || ("S" + hash32([s.date, s.name, s.durationMs, (s.laps || []).length].join("|")))); o.targetMinutes = num(s.targetMinutes, null); o.durationMs = Math.max(0, num(s.durationMs, 0)); o.reviewMs = Math.max(0, num(s.reviewMs, 0));
+    o.laps = (s.laps || []).map((l, i) => { const n = normalizeLap(l); if (!l || !l.id) n.id = o.id + "-" + i; return n; }); o.lastCumMs = num(s.lastCumMs, o.laps.length ? o.laps[o.laps.length - 1].cumulativeMs : 0);
+    o.seqIdx = num(s.seqIdx, o.laps.length); o.pendingReadingMs = 0;
+    return o;
+  }
+  // اعتبارسنجی و پاک‌سازی فایل پشتیبان؛ فایل خراب هرگز داده فعلی را خراب نمی‌کند.
+  function validateBackup(d) {
+    if (!d || typeof d !== "object" || !Array.isArray(d.sessions)) return { ok: false, error: "ساختار فایل معتبر نیست (فیلد sessions وجود ندارد)." };
+    for (const s of d.sessions) {
+      if (!s || typeof s !== "object" || !Array.isArray(s.laps)) return { ok: false, error: "یکی از جلسه‌ها فاقد فهرست تست است." };
+      for (const l of s.laps) if (!l || typeof l !== "object" || !Number.isFinite(Number(l.solveMs))) return { ok: false, error: "یکی از تست‌ها زمان حل معتبر ندارد." };
+    }
+    for (const k of ["learn", "stars", "plans"]) if (d[k] != null && !Array.isArray(d[k])) return { ok: false, error: "بخش «" + k + "» در فایل معتبر نیست." };
+    return { ok: true, db: migrate(d) };
+  }
+  function csvCell(v) {
+    let s = String(v == null ? "" : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // جلوگیری از اجرای فرمول در اکسل
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function toCsv(db) {
+    const head = ["session", "date_iso", "session_type", "subject", "topic", "test", "number", "solve_s", "cumulative_s", "reading_s", "review_s", "result", "difficulty", "reason", "source", "note"];
+    const rows = [head];
+    db.sessions.forEach(s => s.laps.forEach(l => rows.push([s.name, new Date(s.date).toISOString(), s.type, l.subject || s.subject, l.topic || s.topic, l.name, l.number, l.solveMs / 1000, l.cumulativeMs / 1000, l.readingMs / 1000, l.reviewMs / 1000, l.result, l.difficulty, l.reason, l.source, l.note])));
+    return rows.map(r => r.map(csvCell).join(",")).join("\r\n");
+  }
+
+  /* ---------- تقویم شمسی (محاسبه‌ای) ---------- */
+  function g2j(gy, gm, gd) {
+    const gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    const gy2 = gm > 2 ? gy + 1 : gy;
+    let days = 355666 + 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + gdm[gm - 1];
+    let jy = -1595 + 33 * Math.floor(days / 12053); days %= 12053;
+    jy += 4 * Math.floor(days / 1461); days %= 1461;
+    if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+    const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
+    return [jy, jm, jd];
+  }
+  function j2g(jy, jm, jd) {
+    jy += 1595;
+    let days = -355668 + 365 * jy + Math.floor(jy / 33) * 8 + Math.floor(((jy % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
+    let gy = 400 * Math.floor(days / 146097); days %= 146097;
+    if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
+    gy += 4 * Math.floor(days / 1461); days %= 1461;
+    if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    let gd = days + 1;
+    const sal = [0, 31, (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let gm; for (gm = 0; gm < 13; gm++) { if (gd <= sal[gm]) break; gd -= sal[gm]; }
+    return [gy, gm, gd];
+  }
+  function jalaliParts(ts) { const d = new Date(ts); return g2j(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+  // تاریخ شمسی جدید را روی همان ساعت روز قبلی اعمال می‌کند
+  function withJalaliDate(ts, jy, jm, jd) {
+    const old = new Date(ts), g = j2g(jy, jm, jd);
+    const n = new Date(g[0], g[1] - 1, g[2], old.getHours(), old.getMinutes(), old.getSeconds());
+    return n.getTime();
+  }
+  function validJalali(y, m, d) {
+    if (!(y >= 1300 && y <= 1600 && m >= 1 && m <= 12 && d >= 1)) return false;
+    const g = j2g(y, m, d), back = g2j(g[0], g[1], g[2]);
+    return back[0] === y && back[1] === m && back[2] === d;
+  }
+
+
+  /* ====================== نسخه ۳: افزونه‌های هسته ====================== */
+  const DB_VERSION = 3;
+  const MONTHS_FA = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+  const DIFF_RANK = { "": 0, "آسان": 1, "متوسط": 2, "سخت": 3, "خیلی سخت": 4 };
+  const PLAN_STATUS_FA = { active: "فعال", upcoming: "آینده", ended: "پایان‌یافته" };
+
+  // هش ساده و پایدار؛ برای ساخت شناسه‌ی قطعی برای داده‌های قدیمی که شناسه نداشتند (تا بازیابی دوباره، تکراری نسازد)
+  function hash32(str) {
+    let h = 0x811c9dc5; str = String(str);
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(36);
+  }
+  function dedupe(arr, idf) { const seen = new Set(), out = []; arr.forEach(x => { const k = idf(x); if (!seen.has(k)) { seen.add(k); out.push(x); } }); return out; }
+
+  /* ---------- قالب‌بندی زمان ---------- */
+  function fmtHMS(ms) {
+    const t = Math.floor(Math.max(0, Number(ms) || 0) / 1000), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+  // «۲ س ۱۵ د» ؛ f تبدیل‌کننده‌ی رقم (اختیاری)
+  function fmtDur(ms, f) {
+    f = f || (x => String(x)); ms = Math.max(0, Number(ms) || 0);
+    if (!ms) return f(0) + " د";
+    const tm = Math.round(ms / 60000);
+    if (tm < 1) return "کمتر از " + f(1) + " د";
+    const h = Math.floor(tm / 60), m = tm % 60;
+    return h ? (m ? f(h) + " س " + f(m) + " د" : f(h) + " س") : f(m) + " د";
+  }
+
+  /* ---------- تقویم: روز، هفته (شروع از شنبه)، ماه شمسی ---------- */
+  function dayStartTs(ts) { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function dayEndTs(ts) { const d = new Date(ts); d.setHours(23, 59, 59, 999); return d.getTime(); }
+  function weekStartTs(ts) { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); return d.getTime(); }
+  function jalaliToTs(y, m, d, end) {
+    const g = j2g(y, m, d);
+    return end ? new Date(g[0], g[1] - 1, g[2], 23, 59, 59, 999).getTime() : new Date(g[0], g[1] - 1, g[2], 0, 0, 0, 0).getTime();
+  }
+  function bucketKey(ts, period) {
+    if (period === "month") { const p = jalaliParts(ts); return p[0] + "-" + p[1]; }
+    return String(period === "week" ? weekStartTs(ts) : dayStartTs(ts));
+  }
+  function periodBuckets(period, n, now) {
+    const out = [];
+    if (period === "month") {
+      let p = jalaliParts(now), y = p[0], m = p[1];
+      for (let i = 0; i < n; i++) { out.push({ key: y + "-" + m, label: MONTHS_FA[m - 1], y, m }); m--; if (m < 1) { m = 12; y--; } }
+      return out.reverse();
+    }
+    const step = period === "week" ? 7 : 1, base = period === "week" ? weekStartTs(now) : dayStartTs(now);
+    for (let i = 0; i < n; i++) {
+      const d = new Date(base); d.setDate(d.getDate() - i * step); const ts = d.getTime(), j = jalaliParts(ts);
+      out.push({ key: String(ts), ts, label: j[1] + "/" + j[2] });
+    }
+    return out.reverse();
+  }
+
+  /* ---------- تفکیک سه شاخص زمان: یادگیری / حل تست / بررسی ---------- */
+  function timeEntries(db) {
+    const out = [];
+    (db.learn || []).forEach(x => { if (x.durationMs > 0) out.push({ ts: x.date, subject: x.subject, kind: "learn", ms: x.durationMs }); });
+    (db.sessions || []).forEach(s => (s.laps || []).forEach(l => {
+      const sub = l.subject || s.subject;
+      if (l.solveMs > 0) out.push({ ts: s.date, subject: sub, kind: "solve", ms: l.solveMs });
+      if (l.reviewMs > 0) out.push({ ts: s.date, subject: sub, kind: "review", ms: l.reviewMs });
+    }));
+    return out;
+  }
+  function sumKinds(list) { const r = { learn: 0, solve: 0, review: 0, useful: 0 }; list.forEach(e => { r[e.kind] += e.ms; }); r.useful = r.learn + r.solve + r.review; return r; }
+  function totalsFor(entries, o) {
+    o = o || {};
+    return sumKinds(entries.filter(e => (!o.subject || e.subject === o.subject) && (!o.from || e.ts >= o.from) && (!o.to || e.ts <= o.to)));
+  }
+  function trendSeries(entries, period, n, subject, now) {
+    const b = periodBuckets(period, n, now), idx = {};
+    b.forEach((x, i) => { idx[x.key] = i; x.learn = x.solve = x.review = 0; });
+    entries.forEach(e => { if (subject && e.subject !== subject) return; const i = idx[bucketKey(e.ts, period)]; if (i != null) b[i][e.kind] += e.ms; });
+    b.forEach(x => { x.useful = x.learn + x.solve + x.review; });
+    return b;
+  }
+  function subjectTotals(entries) { return SUBJECTS.map(s => Object.assign({ subject: s }, totalsFor(entries, { subject: s }))); }
+  // مجموع زمان یادگیری هر درس: امروز / این هفته / این ماه / کل
+  function learnByPeriod(learn, now) {
+    const kd = bucketKey(now, "day"), kw = bucketKey(now, "week"), km = bucketKey(now, "month");
+    const rows = SUBJECTS.map(s => ({ subject: s, day: 0, week: 0, month: 0, all: 0 }));
+    (learn || []).forEach(x => {
+      const r = rows.find(q => q.subject === x.subject); if (!r) return;
+      r.all += x.durationMs;
+      if (bucketKey(x.date, "day") === kd) r.day += x.durationMs;
+      if (bucketKey(x.date, "week") === kw) r.week += x.durationMs;
+      if (bucketKey(x.date, "month") === km) r.month += x.durationMs;
+    });
+    const tot = { subject: "مجموع", day: 0, week: 0, month: 0, all: 0 };
+    rows.forEach(r => { ["day", "week", "month", "all"].forEach(k => { tot[k] += r[k]; }); });
+    return rows.concat([tot]);
+  }
+
+  /* ---------- جلسه‌ی یادگیری ---------- */
+  function normalizeLearn(x) {
+    x = x || {};
+    const date = num(x.date, Date.now()), dur = Math.max(0, num(x.durationMs, 0));
+    return {
+      id: String(x.id || "L" + hash32([x.date, dur, x.name, x.subject, x.topic].join("|"))), name: String(x.name || ""),
+      subject: SUBJECTS.includes(x.subject) ? x.subject : SUBJECTS[0], topic: String(x.topic || ""), note: String(x.note || ""),
+      date, durationMs: dur, createdAt: num(x.createdAt, date)
+    };
+  }
+  function learnCsv(db) {
+    const rows = [["date_iso", "subject", "name", "topic", "duration_s", "note"]];
+    (db.learn || []).forEach(x => rows.push([new Date(x.date).toISOString(), x.subject, x.name, x.topic, Math.round(x.durationMs / 1000), x.note]));
+    return rows.map(r => r.map(csvCell).join(",")).join("\r\n");
+  }
+
+  /* ---------- سؤالات جالب (ستاره‌دار) ---------- */
+  function snapOf(s, l) {
+    return normalizeSnap({
+      number: l.number, name: l.name, subject: l.subject || s.subject, topic: l.topic != null && l.topic !== "" ? l.topic : s.topic,
+      solveMs: l.solveMs, readingMs: l.readingMs, reviewMs: l.reviewMs, cumulativeMs: l.cumulativeMs, result: l.result, difficulty: l.difficulty,
+      reason: l.reason, source: l.source, note: l.note, createdAt: l.createdAt,
+      sessionName: s.name, sessionDate: s.date, sessionType: s.type, sessionSubject: s.subject, sessionDurationMs: s.durationMs
+    });
+  }
+  function normalizeSnap(x) {
+    x = x || {};
+    return {
+      number: num(x.number, 0), name: String(x.name || ""), subject: SUBJECTS.includes(x.subject) ? x.subject : SUBJECTS[0], topic: String(x.topic || ""),
+      solveMs: Math.max(0, num(x.solveMs, 0)), readingMs: Math.max(0, num(x.readingMs, 0)), reviewMs: Math.max(0, num(x.reviewMs, 0)), cumulativeMs: Math.max(0, num(x.cumulativeMs, 0)),
+      result: RESULTS.includes(x.result) ? x.result : "unanswered", difficulty: String(x.difficulty || ""), reason: String(x.reason || ""), source: String(x.source || ""),
+      note: String(x.note || ""), createdAt: num(x.createdAt, 0), sessionName: String(x.sessionName || ""), sessionDate: num(x.sessionDate, 0),
+      sessionType: x.sessionType === "learning" ? "learning" : "timed", sessionSubject: String(x.sessionSubject || ""), sessionDurationMs: Math.max(0, num(x.sessionDurationMs, 0))
+    };
+  }
+  function normalizeStar(x) {
+    if (!x || typeof x !== "object") return null;
+    const lapId = String(x.lapId || (x.snap && x.snap.id) || ""); if (!lapId) return null;
+    return { lapId, sessionId: String(x.sessionId || ""), note: String(x.note || ""), starredAt: num(x.starredAt, Date.now()), snap: normalizeSnap(x.snap) };
+  }
+  function isStarred(db, lapId) { return (db.stars || []).some(x => x.lapId === lapId); }
+  // ستاره‌دار کردن: اگر قبلاً ستاره خورده باشد، تکراری نمی‌سازد.
+  function addStar(db, s, l, now) {
+    db.stars = db.stars || [];
+    const ex = db.stars.find(x => x.lapId === l.id); if (ex) return { added: false, star: ex };
+    const st = { lapId: l.id, sessionId: s.id, note: "", starredAt: now || Date.now(), snap: snapOf(s, l) };
+    db.stars.push(st); return { added: true, star: st };
+  }
+  function removeStar(db, lapId) { const n = (db.stars || []).length; db.stars = (db.stars || []).filter(x => x.lapId !== lapId); return n !== db.stars.length; }
+  // نسخه‌ی ذخیره‌شده‌ی هر سؤال ستاره‌دار را با تست زنده هماهنگ نگه می‌دارد (ویرایش تست → به‌روزرسانی ستاره)
+  function syncStars(db, extra) {
+    if (!db.stars || !db.stars.length) return 0;
+    const map = {}; (db.sessions || []).concat(extra || []).forEach(s => (s.laps || []).forEach(l => { if (!map[l.id]) map[l.id] = { s, l }; }));
+    let ch = 0;
+    db.stars.forEach(st => {
+      const f = map[st.lapId]; if (!f) return;
+      const ns = snapOf(f.s, f.l);
+      if (JSON.stringify(ns) !== JSON.stringify(st.snap)) { st.snap = ns; st.sessionId = f.s.id; ch++; }
+    });
+    return ch;
+  }
+
+  /* ---------- برنامه‌های مطالعاتی ---------- */
+  function normalizePlan(p) {
+    p = p || {};
+    const createdAt = num(p.createdAt, Date.now()), start = dayStartTs(num(p.start, createdAt));
+    let end = num(p.end, NaN); end = Number.isFinite(end) ? dayEndTs(end) : dayEndTs(start);
+    if (end < start) end = dayEndTs(start);
+    const id = String(p.id || "P" + hash32([p.title, p.start, p.end, p.size, p.name].join("|")));
+    return {
+      id, title: String(p.title || "").trim() || "برنامه مطالعاتی", start, end, desc: String(p.desc || ""), imageId: String(p.imageId || id),
+      mime: String(p.mime || ""), name: String(p.name || ""), size: Math.max(0, num(p.size, 0)), w: Math.max(0, num(p.w, 0)), h: Math.max(0, num(p.h, 0)),
+      createdAt, updatedAt: num(p.updatedAt, createdAt)
+    };
+  }
+  function planStatus(p, now) { return now < p.start ? "upcoming" : now > p.end ? "ended" : "active"; }
+  function filterPlans(list, status, now) { return status ? list.filter(p => planStatus(p, now) === status) : list.slice(); }
+  // new: جدیدترین (تاریخ شروع) | old: قدیمی‌ترین | active: فعال‌ها اول، بعد آینده‌ها، بعد پایان‌یافته‌ها
+  function sortPlans(list, mode, now) {
+    const a = list.slice();
+    if (mode === "old") return a.sort((x, y) => x.start - y.start || x.createdAt - y.createdAt);
+    if (mode === "active") {
+      const rank = { active: 0, upcoming: 1, ended: 2 };
+      return a.sort((x, y) => {
+        const sx = planStatus(x, now), sy = planStatus(y, now);
+        if (sx !== sy) return rank[sx] - rank[sy];
+        if (sx === "active") return x.end - y.end;
+        if (sx === "upcoming") return x.start - y.start;
+        return y.end - x.end;
+      });
+    }
+    return a.sort((x, y) => y.start - x.start || y.createdAt - x.createdAt);
+  }
+
+  /* ---------- مهاجرت و ادغام ---------- */
+  // مهاجرت «آسان‌گیر»: هر نسخه‌ی قدیمی (v1/v2/v3) را به v3 می‌برد؛ بخش‌های ناقص با مقدار پیش‌فرض امن پر می‌شوند و هیچ جلسه‌ای دور ریخته نمی‌شود.
+  function migrate(raw) {
+    const r = raw && typeof raw === "object" ? raw : {};
+    const arr = k => Array.isArray(r[k]) ? r[k] : [];
+    const objs = k => arr(k).filter(x => x && typeof x === "object");
+    const sessions = dedupe(objs("sessions").map(s => normalizeSession(Object.assign({}, s, { laps: Array.isArray(s.laps) ? s.laps.filter(l => l && typeof l === "object") : [] }))), s => s.id);
+    return {
+      v: DB_VERSION, theme: r.theme === "dark" ? "dark" : "light", lastBackupAt: num(r.lastBackupAt, 0), sessions,
+      learn: dedupe(objs("learn").map(x => normalizeLearn(x)), x => x.id),
+      stars: dedupe(arr("stars").map(x => normalizeStar(x)).filter(Boolean), x => x.lapId),
+      plans: dedupe(objs("plans").map(x => normalizePlan(x)), x => x.id),
+      settings: normalizeSettings(r.settings)
+    };
+  }
+  // ادغام امن: فقط موارد جدید (بر پایه‌ی شناسه) اضافه می‌شوند؛ چیزی حذف یا جایگزین یا تکراری نمی‌شود.
+  function mergeDb(cur, inc) {
+    const out = { v: DB_VERSION, theme: cur.theme, lastBackupAt: cur.lastBackupAt, settings: cur.settings || normalizeSettings(), sessions: cur.sessions.slice(), learn: cur.learn.slice(), stars: cur.stars.slice(), plans: cur.plans.slice() };
+    const added = { sessions: 0, learn: 0, stars: 0, plans: 0 }, skipped = { sessions: 0, learn: 0, stars: 0, plans: 0 };
+    const idf = { sessions: x => x.id, learn: x => x.id, stars: x => x.lapId, plans: x => x.id };
+    Object.keys(idf).forEach(k => {
+      const ids = new Set(out[k].map(idf[k]));
+      (inc[k] || []).forEach(x => { const id = idf[k](x); if (ids.has(id)) skipped[k]++; else { out[k].push(x); ids.add(id); added[k]++; } });
+    });
+    return { db: out, added, skipped };
+  }
+
+  /* ---------- ZIP بدون فشرده‌سازی (برای پشتیبان تصاویر؛ بدون وابستگی خارجی) ---------- */
+  const CRC_TABLE = (function () { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function dosDateTime(ts) { const d = new Date(ts); return { time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date: (Math.max(0, d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate() }; }
+  // entries: [{name, size, crc, body: Uint8Array|Blob}] → {parts, size} (parts را مستقیم به Blob بدهید)
+  function zipBuild(entries, now) {
+    const enc = new TextEncoder(), dt = dosDateTime(now || Date.now()), parts = [], cds = []; let off = 0;
+    entries.forEach(e => {
+      const nm = enc.encode(e.name);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, dt.time, true); lh.setUint16(12, dt.date, true);
+      lh.setUint32(14, e.crc, true); lh.setUint32(18, e.size, true); lh.setUint32(22, e.size, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), nm, e.body);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dt.time, true); ch.setUint16(14, dt.date, true);
+      ch.setUint32(16, e.crc, true); ch.setUint32(20, e.size, true); ch.setUint32(24, e.size, true); ch.setUint16(28, nm.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true);
+      ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, off, true);
+      cds.push(new Uint8Array(ch.buffer), nm);
+      off += 30 + nm.length + e.size;
+    });
+    const cdSize = cds.reduce((a, b) => a + b.length, 0), eo = new DataView(new ArrayBuffer(22));
+    eo.setUint32(0, 0x06054b50, true); eo.setUint16(4, 0, true); eo.setUint16(6, 0, true); eo.setUint16(8, entries.length, true); eo.setUint16(10, entries.length, true);
+    eo.setUint32(12, cdSize, true); eo.setUint32(16, off, true); eo.setUint16(20, 0, true);
+    cds.forEach(c => parts.push(c)); parts.push(new Uint8Array(eo.buffer));
+    return { parts, size: off + cdSize + 22 };
+  }
+  // read(start,end) → Promise<Uint8Array> ؛ فایل بزرگ هیچ‌وقت یک‌جا در حافظه خوانده نمی‌شود.
+  async function zipList(read, total) {
+    if (total < 22) throw new Error("فایل ZIP معتبر نیست");
+    const tail = await read(Math.max(0, total - 65557), total), dv = new DataView(tail.buffer, tail.byteOffset, tail.byteLength);
+    let p = tail.length - 22; while (p >= 0 && dv.getUint32(p, true) !== 0x06054b50) p--;
+    if (p < 0) throw new Error("ساختار ZIP شناسایی نشد");
+    const count = dv.getUint16(p + 10, true), cdSize = dv.getUint32(p + 12, true), cdOff = dv.getUint32(p + 16, true);
+    const cd = await read(cdOff, cdOff + cdSize), cv = new DataView(cd.buffer, cd.byteOffset, cd.byteLength), dec = new TextDecoder(), out = []; let q = 0;
+    for (let i = 0; i < count; i++) {
+      if (q + 46 > cd.length || cv.getUint32(q, true) !== 0x02014b50) throw new Error("فهرست فایل‌های ZIP خراب است");
+      const method = cv.getUint16(q + 10, true), crc = cv.getUint32(q + 16, true), csize = cv.getUint32(q + 20, true), size = cv.getUint32(q + 24, true);
+      const nl = cv.getUint16(q + 28, true), el = cv.getUint16(q + 30, true), cl = cv.getUint16(q + 32, true), offset = cv.getUint32(q + 42, true);
+      out.push({ name: dec.decode(cd.subarray(q + 46, q + 46 + nl)), method, crc, csize, size, offset });
+      q += 46 + nl + el + cl;
+    }
+    return out;
+  }
+  async function zipData(read, e) {
+    if (e.method !== 0 || e.csize !== e.size) throw new Error("این ZIP فشرده شده است؛ فقط پشتیبانِ ساخته‌شده با خود برنامه پشتیبانی می‌شود.");
+    const lh = await read(e.offset, e.offset + 30), v = new DataView(lh.buffer, lh.byteOffset, lh.byteLength);
+    if (lh.length < 30 || v.getUint32(0, true) !== 0x04034b50) throw new Error("سرآیند فایل «" + e.name + "» در ZIP خراب است");
+    const start = e.offset + 30 + v.getUint16(26, true) + v.getUint16(28, true), data = await read(start, start + e.size);
+    if (data.length !== e.size || crc32(data) !== e.crc) throw new Error("فایل «" + e.name + "» در ZIP خراب است");
+    return data;
+  }
+
+  const EXTRA = { DB_VERSION, MONTHS_FA, DIFF_RANK, PLAN_STATUS_FA, uid, hash32, dedupe, fmtHMS, fmtDur, dayStartTs, dayEndTs, weekStartTs, jalaliToTs, bucketKey, periodBuckets,
+    timeEntries, sumKinds, totalsFor, trendSeries, subjectTotals, learnByPeriod, normalizeLearn, learnCsv, snapOf, normalizeSnap, normalizeStar, isStarred, addStar, removeStar, syncStars,
+    normalizePlan, planStatus, filterPlans, sortPlans, migrate, mergeDb, crc32, zipBuild, zipList, zipData, csvCell, normalizeLap };
+
+  const API = { SUBJECTS, SUBJECT_SHORT, REASONS, DIFFICULTIES, RESULTS, RESULT_FA, elapsedAt, fmt, seqNumber, splitTimes, mean, median, mad, pct, accuracy, answered, timeStats,
+    correctPerMinute, compareCorrectWrong, readingStats, reasonCounts, newSession, addLap, markReading, undoLast, sessionSubjects, flatLaps, outliers, speedAccuracy,
+    topicProgress, subjectSummary, makeReport, validateBackup, normalizeSession, toCsv, g2j, j2g, jalaliParts, withJalaliDate, validJalali };
+  /* ====================== نسخه ۴: هدف، پومودورو، پیش‌بینی، گزارش هفتگی، PDF ====================== */
+  function normalizeSettings(x) {
+    x = x && typeof x === "object" ? x : {};
+    const g = (v, max) => { v = Number(v); return Number.isFinite(v) && v > 0 ? Math.min(max, Math.round(v)) : 0; };
+    const c = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+    return {
+      goalDayLearn: g(x.goalDayLearn, 1440), goalDayTests: g(x.goalDayTests, 2000), goalWeekLearn: g(x.goalWeekLearn, 10080), goalWeekTests: g(x.goalWeekTests, 10000),
+      pomoOn: !!x.pomoOn, pomoWork: c(x.pomoWork, 1, 180, 25), pomoBreak: c(x.pomoBreak, 1, 60, 5),
+      remindOn: !!x.remindOn, remindTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(String(x.remindTime || "")) ? String(x.remindTime) : "20:00", lastRemindDay: String(x.lastRemindDay || "")
+    };
+  }
+  function testTimes(db) { const out = []; (db.sessions || []).forEach(s => (s.laps || []).forEach(l => out.push(l.createdAt > 0 ? l.createdAt : s.date))); return out; }
+  function dayMaps(db) {
+    const lm = {}, tm = {};
+    (db.learn || []).forEach(x => { const k = dayStartTs(x.date); lm[k] = (lm[k] || 0) + x.durationMs; });
+    testTimes(db).forEach(ts => { const k = dayStartTs(ts); tm[k] = (tm[k] || 0) + 1; });
+    return { lm, tm };
+  }
+  // روز «موفق» یعنی همه‌ی هدف‌های روزانه‌ی تنظیم‌شده رسیده باشند (هدف صفر = بدون هدف)
+  function goalMet(s, learnMs, tests) {
+    const a = s.goalDayLearn > 0, b = s.goalDayTests > 0; if (!a && !b) return false;
+    return (!a || learnMs >= s.goalDayLearn * 60000) && (!b || tests >= s.goalDayTests);
+  }
+  function goalProgress(db, now) {
+    const s = db.settings || normalizeSettings(), m = dayMaps(db), t0 = dayStartTs(now), ws = weekStartTs(now);
+    let wl = 0, wt = 0, wd = 0, d = new Date(ws);
+    for (let i = 0; i < 7; i++) { const k = d.getTime(); wl += m.lm[k] || 0; wt += m.tm[k] || 0; if (k <= t0 && goalMet(s, m.lm[k] || 0, m.tm[k] || 0)) wd++; d.setDate(d.getDate() + 1); }
+    const dl = m.lm[t0] || 0, dt = m.tm[t0] || 0, todayMet = goalMet(s, dl, dt);
+    let streak = 0; const cur = new Date(t0); if (!todayMet) cur.setDate(cur.getDate() - 1);   // امروز تمام نشده، رشته را نمی‌شکند
+    for (let i = 0; i < 800; i++) { const k = cur.getTime(); if (goalMet(s, m.lm[k] || 0, m.tm[k] || 0)) { streak++; cur.setDate(cur.getDate() - 1); } else break; }
+    return { day: { learn: dl, tests: dt, met: todayMet }, week: { learn: wl, tests: wt, days: wd }, streak, settings: s };
+  }
+  // پومودورو: ماشین حالت خالص. st = {acc, running, startWall, blockStart, brkEnd}
+  function pomoStep(st, now, workMs, breakMs) {
+    if (st.brkEnd) return now >= st.brkEnd ? { action: "breakDone" } : { action: "none" };
+    if (!(workMs > 0) || !st.running) return { action: "none" };
+    const el = st.acc + (now - st.startWall), target = (st.blockStart || 0) + workMs;
+    if (el < target) return { action: "none" };
+    const endWall = st.startWall + (target - st.acc);          // لحظه‌ی واقعی تمام شدن بلوک (حتی اگر برنامه بسته بوده)
+    return { action: "toBreak", acc: target, brkEnd: endWall + breakMs };
+  }
+  function predictExam(db, minutes, questions) {
+    const all = flatLaps(db.sessions || []).filter(validTime), timed = all.filter(l => l.sessionType === "timed"), laps = timed.length >= 5 ? timed : all;
+    if (laps.length < 5 || !(minutes > 0) || !(questions > 0)) return { ok: false, n: laps.length };
+    const med = median(laps.map(l => l.solveMs)), acc = accuracy(laps), need = med * questions, avail = minutes * 60000;
+    const reach = Math.min(1, avail / need), attempts = Math.floor(Math.min(questions, avail / med));
+    const rows = SUBJECTS.map(sub => { const l = laps.filter(x => x.subject === sub); return { subject: sub, n: l.length, med: l.length ? median(l.map(x => x.solveMs)) : 0, acc: accuracy(l), cpm: correctPerMinute(l) }; });
+    const order = rows.filter(r => r.n >= 3).sort((a, b) => b.cpm - a.cpm || b.n - a.n);
+    return { ok: true, n: laps.length, usedTimed: laps === timed, med, acc, needMs: need, availMs: avail, reach, attempts, expectedCorrect: acc == null ? null : attempts * acc / 100, perQuestionMs: avail / questions, rows, order, spareMs: Math.max(0, avail - need) };
+  }
+  function weekReport(db, ws, now) {
+    const E = timeEntries(db), m = dayMaps(db), s = db.settings || normalizeSettings(), days = [], d = new Date(ws);
+    for (let i = 0; i < 7; i++) {
+      const a = d.getTime(), t = totalsFor(E, { from: a, to: dayEndTs(a) });
+      days.push({ ts: a, learn: t.learn, solve: t.solve, review: t.review, tests: m.tm[a] || 0, met: goalMet(s, m.lm[a] || 0, m.tm[a] || 0) }); d.setDate(d.getDate() + 1);
+    }
+    const from = ws, to = dayEndTs(days[6].ts), tot = totalsFor(E, { from, to }), laps = [];
+    (db.sessions || []).forEach(s2 => (s2.laps || []).forEach(l => { const ts = l.createdAt > 0 ? l.createdAt : s2.date; if (ts >= from && ts <= to) laps.push(Object.assign({}, l, { subject: l.subject || s2.subject })); }));
+    const subjects = SUBJECTS.map(sub => { const t = totalsFor(E, { subject: sub, from, to }), l = laps.filter(x => x.subject === sub); return { subject: sub, learn: t.learn, solve: t.solve, review: t.review, tests: l.length, acc: accuracy(l) }; });
+    return { from, to, days, totals: tot, tests: laps.length, acc: accuracy(laps), subjects, goalDays: days.filter(x => x.met && x.ts <= now).length, streak: goalProgress(db, now).streak };
+  }
+  // PDF یک‌صفحه‌ای از یک تصویر JPEG (بدون کتابخانه‌ی خارجی) → آرایه‌ی تکه‌های بایتی
+  function pdfFromJpeg(jpg, w, h) {
+    const enc = new TextEncoder(), pw = 595.28, ph = 841.89; let iw = pw, ih = pw * h / w; if (ih > ph) { ih = ph; iw = ph * w / h; }
+    const ox = (pw - iw) / 2, oy = ph - ih, content = enc.encode("q " + iw.toFixed(2) + " 0 0 " + ih.toFixed(2) + " " + ox.toFixed(2) + " " + oy.toFixed(2) + " cm /Im0 Do Q");
+    const chunks = [], offs = []; let pos = 0;
+    const push = b => { if (typeof b === "string") b = enc.encode(b); chunks.push(b); pos += b.length; };
+    const obj = (n, body) => { offs[n] = pos; push(n + " 0 obj\n"); body(); push("\nendobj\n"); };
+    push("%PDF-1.4\n");
+    obj(1, () => push("<< /Type /Catalog /Pages 2 0 R >>"));
+    obj(2, () => push("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
+    obj(3, () => push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw + " " + ph + "] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>"));
+    obj(4, () => { push("<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n"); push(jpg); push("\nendstream"); });
+    obj(5, () => { push("<< /Length " + content.length + " >>\nstream\n"); push(content); push("\nendstream"); });
+    const xr = pos; let x = "xref\n0 6\n0000000000 65535 f \n"; for (let i = 1; i <= 5; i++) x += String(offs[i]).padStart(10, "0") + " 00000 n \n";
+    push(x + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF\n");
+    return chunks;
+  }
+  Object.assign(EXTRA, { normalizeSettings, testTimes, dayMaps, goalMet, goalProgress, pomoStep, predictExam, weekReport, pdfFromJpeg });
+  Object.assign(API, EXTRA);
+  return API;
+});
+</script>
+<script>(() => {
+"use strict";
+const C = Core, $ = id => document.getElementById(id);
+const KEY = "testyar.v3", V2KEY = "testyar.v2", AKEY = "testyar.active.v2", OLD = "testyar.v1";
+
+/* ---------- ابزارهای نمایش ---------- */
+const faDigits = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const fa = (n, d = 0) => (n == null || !isFinite(n)) ? "—" : Number(n).toLocaleString("fa-IR", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
+const pc = v => v == null ? "—" : fa(v, 1) + "٪";
+const fd = ts => { const [y, m, d] = C.jalaliParts(ts); return faDigits(y + "/" + String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0")); };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const secStr = ms => String(Math.round(ms / 100) / 10);
+let toastT;
+function toast(s) { const t = $("toast"); t.textContent = s; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", 2000); }
+function buzz(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+
+/* ---------- ذخیره‌سازی ---------- */
+const sget = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const sset = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const sdel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+let warnedSave = false;
+function save() {
+  try { C.syncStars(db, session ? [session] : []); } catch (e) {}
+  db.v = C.DB_VERSION;
+  const ok = sset(KEY, JSON.stringify(db));
+  if (!ok && !warnedSave) { warnedSave = true; alert("ذخیره‌سازی انجام نشد (حافظه مرورگر پر است یا غیرفعال است). همین حالا پشتیبان JSON بگیر."); }
+  return ok;
+}
+let loadNote = "";
+function loadDb() {
+  for (const k of [KEY, V2KEY, OLD]) {
+    const raw = sget(k); if (!raw) continue;
+    try { const o = JSON.parse(raw); if (o && typeof o === "object" && Array.isArray(o.sessions)) { if (k !== KEY) loadNote = "migrated"; return C.migrate(o); } } catch (e) {}
+    sset("testyar.corrupt." + k + "." + Date.now(), raw); loadNote = "unreadable:" + k;
+  }
+  return C.migrate({});
+}
+let db = loadDb();
+// جلسه در حال انجام (در کلید جدا ذخیره می‌شود تا هر چند ثانیه کل پایگاه داده بازنویسی نشود)
+let session = null, acc = 0, running = false, startWall = 0, tick = null, curSubject = C.SUBJECTS[0], reviewAt = 0, reviewAcc = 0, targetNotified = false;
+(function restore() {
+  let a = null; const raw = sget(AKEY);
+  try { a = raw ? JSON.parse(raw) : null; } catch (e) {}
+  if (!a) { try { const o = JSON.parse(sget(OLD)); if (o && o.activeSession) a = { session: o.activeSession, acc: o.activeElapsed }; } catch (e) {} }
+  if (a && a.session && Array.isArray(a.session.laps)) {
+    session = C.normalizeSession(a.session); session.pendingReadingMs = Math.max(0, Number(a.session.pendingReadingMs) || 0);
+    session.targetMinutes = Number(a.session.targetMinutes) || null; acc = Math.max(0, Number(a.acc) || 0);
+    curSubject = session.laps.length ? (session.laps[session.laps.length - 1].subject || session.subject) : session.subject;
+  }
+})();
+const elapsed = () => C.elapsedAt(acc, running ? startWall : null, Date.now());
+function persistActive() { if (!session) { sdel(AKEY); return; } sset(AKEY, JSON.stringify({ session, acc: elapsed() })); }
+function saveSetup() { if (!session) return; session.name = $("sessionName").value.trim() || "جلسه تمرین"; session.type = $("sessionType").value; session.topic = $("sessionTopic").value.trim(); session.targetMinutes = Number($("targetMinutes").value) || null; const f = Number($("seqFirst").value), d = Number($("seqDiff").value); session.seqFirst = Number.isFinite(f) ? f : 1; session.seqDiff = Number.isFinite(d) ? d : 1; session.subject = curSubject; persistActive(); }
+
+/* ---------- ناوبری ---------- */
+let page = "home";
+function go(p) {
+  page = p;
+  document.querySelectorAll(".page").forEach(x => x.classList.toggle("active", x.id === p));
+  document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("active", x.dataset.page === ({ stars: "more", plans: "more", data: "more", search: "more", report: "more" }[p] || p)));
+  document.body.classList.toggle("on-timer", p === "timer");
+  ({ home, timer: renderTimerPage, learn: renderLearn, sessions: renderSessions, analysis, more: renderMore, stars: renderStars, plans: renderPlans, data: renderData, search: renderSearch, report: renderReport })[p]();
+  updatePills();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- کرنومتر ---------- */
+let wakeLock = null;
+async function lockScreen() { try { if (navigator.wakeLock && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch (e) {} }
+function unlockScreen() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { if (anyRunning()) lockScreen(); updateClock(); updateLearnClock(); } else { if (running) persistActive(); lPersist(); } });
+window.addEventListener("pagehide", () => { persistActive(); lPersist(); });
+
+function ensureSession() {
+  if (session) return;
+  session = C.newSession({ name: $("sessionName").value.trim(), type: $("sessionType").value, subject: curSubject, topic: $("sessionTopic").value.trim(), targetMinutes: Number($("targetMinutes").value) || null, seqFirst: Number($("seqFirst").value), seqDiff: Number($("seqDiff").value) });
+  acc = 0; targetNotified = false;
+}
+function start() {
+  if (running) return;
+  ensureSession(); saveSetup();
+  running = true; startWall = Date.now(); clearInterval(tick); let n = 0;
+  tick = setInterval(() => { updateClock(); if (++n % 20 === 0) persistActive(); }, 100);
+  lockScreen(); persistActive(); $("setup").open = false; renderTimerPage();
+}
+function pause() {
+  if (!running) return;
+  acc = elapsed(); running = false; clearInterval(tick); syncWake(); persistActive(); updateClock(); renderTimerPage();
+}
+function lap(result) {
+  if (!running) { toast("ابتدا شروع را بزن"); return; }
+  saveSetup();
+  const l = C.addLap(session, elapsed(), { result, subject: curSubject, topic: session.topic });
+  persistActive(); buzz(25); seqPreview(); renderLaps(); renderLast(); updateClock();
+  toast(l.name + " · " + C.fmt(l.solveMs) + " · " + C.RESULT_FA[l.result]);
+}
+function reading() {
+  if (!running) { toast("ابتدا شروع را بزن"); return; }
+  const ms = C.markReading(session, elapsed()); persistActive(); buzz(15); toast("زمان خواندن: " + C.fmt(ms));
+}
+function undo() {
+  if (!session || !session.laps.length) { toast("تستی برای بازگردانی نیست"); return; }
+  const l = C.undoLast(session); persistActive(); seqPreview(); renderLaps(); renderLast(); updateClock(); toast("«" + l.name + "» برگردانده شد؛ زمانش به تست بعدی اضافه می‌شود");
+}
+function resetAll() {
+  if (running) { toast("ابتدا توقف کن"); return; }
+  if (!session) { acc = 0; updateClock(); return; }
+  if (!confirm(session.laps.length ? "جلسه جاری با " + fa(session.laps.length) + " تست دور ریخته شود؟" : "جلسه جاری ریست شود؟")) return;
+  session = null; acc = 0; targetNotified = false; persistActive(); renderTimerPage();
+}
+function finish() {
+  if (!session) { toast("جلسه‌ای در جریان نیست"); return; }
+  if (!session.laps.length && !confirm("هیچ تستی ثبت نشده. جلسه خالی ذخیره نمی‌شود؛ ادامه؟")) return;
+  pause(); stopReview(true);
+  if (!session.laps.length) { session = null; acc = 0; persistActive(); renderTimerPage(); return; }
+  saveSetup(); session.durationMs = elapsed(); session.date = Date.now();
+  db.sessions = db.sessions.filter(s => s.id !== session.id); db.sessions.push(session); save();
+  const done = session; session = null; acc = 0; targetNotified = false; persistActive();
+  $("sessionName").value = ""; renderTimerPage();
+  showResults(done.id);
+}
+function updateClock() {
+  updatePills();
+  const e = elapsed(); $("clock").textContent = C.fmt(e);
+  $("testClock").textContent = C.fmt(Math.max(0, e - (session ? session.lastCumMs : 0)));
+  if (session && session.targetMinutes) {
+    const t = session.targetMinutes * 60000; $("targetBar").style.width = Math.min(100, e / t * 100) + "%";
+    $("targetText").textContent = "هدف " + fa(session.targetMinutes) + " دقیقه · مانده " + C.fmt(Math.max(0, t - e), false);
+    if (running && e >= t && !targetNotified) { targetNotified = true; buzz([200, 100, 200]); toast("مدت هدف تمام شد"); }
+  }
+  $("reviewClock").textContent = C.fmt(reviewAcc + (reviewAt ? Date.now() - reviewAt : 0), false);
+}
+let reviewTick = null;
+function startReview() { if (reviewAt) return; if (!session || !session.laps.length) { toast("ابتدا حداقل یک تست ثبت کن"); return; } reviewAt = Date.now(); reviewTick = setInterval(updateClock, 250); toast("زمان بررسی شروع شد"); }
+function stopReview(silent) {
+  if (!reviewAt) return;
+  reviewAcc += Date.now() - reviewAt; reviewAt = 0; clearInterval(reviewTick);
+  if (session && session.laps.length) { const l = session.laps[session.laps.length - 1]; l.reviewMs = (l.reviewMs || 0) + reviewAcc; session.reviewMs = (session.reviewMs || 0) + reviewAcc; persistActive(); }
+  if (!silent) toast("زمان بررسی ذخیره شد: " + C.fmt(reviewAcc, false)); reviewAcc = 0; updateClock();
+}
+
+/* ---------- رندر صفحه ثبت ---------- */
+function chipsHtml(items, sel, act, dataKey) { return items.map((x, i) => `<button class="chip${x === sel ? " on" : ""}" data-act="${act}" data-${dataKey || "v"}="${esc(x)}">${esc(x)}</button>`).join(""); }
+function renderTimerPage() {
+  document.body.classList.toggle("on-timer", page === "timer");
+  if (session) { $("sessionName").value = session.name; $("sessionType").value = session.type; $("sessionTopic").value = session.topic; $("targetMinutes").value = session.targetMinutes || ""; $("seqFirst").value = session.seqFirst; $("seqDiff").value = session.seqDiff; }
+  $("subjectChips").innerHTML = C.SUBJECTS.map(s => `<button class="chip${s === curSubject ? " on" : ""}" data-act="subject" data-v="${esc(s)}">${esc(s)}</button>`).join("");
+  $("timerState").textContent = running ? "در حال اجرا" : session ? (session.laps.length || acc ? "متوقف موقت" : "آماده") : "آماده";
+  $("targetBarWrap").style.display = session && session.targetMinutes ? "block" : "none"; if (!session || !session.targetMinutes) $("targetText").textContent = "";
+  seqPreview(); renderDock(); renderLaps(); renderLast(); updateClock();
+}
+function seqPreview() { const f = Number($("seqFirst").value), d = Number($("seqDiff").value), a = Number.isFinite(f) ? f : 1, b = Number.isFinite(d) ? d : 1; const idx = session ? session.seqIdx : 0; $("seqPreview").textContent = "نام تست‌ها از این به بعد: " + [0, 1, 2, 3].map(i => faDigits(C.seqNumber(a, b, (session ? idx : 0) + i))).join("، ") + " …"; $("testLabel").textContent = "تست جاری: " + faDigits(C.seqNumber(a, b, idx)); }
+function renderDock() {
+  const h = !running
+    ? `<button class="startbtn" data-act="start">${session && (session.laps.length || acc) ? "ادامه" : "شروع"}</button>${session ? `<div class="sm" style="grid-template-columns:1fr 1fr 1fr"><button class="secondary" data-act="undo">↩ بازگردانی</button><button class="secondary" data-act="finish">پایان و گزارش</button><button class="danger" data-act="reset">ریست</button></div>` : ""}`
+    : `<div class="big" style="grid-template-columns:1fr"><button class="res ok" data-act="lap" data-v="unanswered" style="background:var(--brand)">اتمام تست ✓</button></div>
+       <div class="sm" style="grid-template-columns:repeat(3,1fr)"><button class="secondary" data-act="reading">خواندم</button><button class="secondary" data-act="undo">↩ بازگردانی</button><button class="ghost" data-act="pause">⏸ توقف</button></div>`;
+  $("dockIn").innerHTML = h;
+}
+function lapSub(l) { return esc(l.subject) + (l.topic ? " · " + esc(l.topic) : ""); }
+function renderLaps() {
+  const arr = session ? session.laps.slice().reverse() : [];
+  $("lapCount").textContent = fa(arr.length) + " تست";
+  $("lapList").innerHTML = arr.length ? arr.map(l => lapRow(l, "active")).join("") : '<div class="empty">هنوز تستی ثبت نشده. شروع را بزن و بعد از هر تست «صحیح» یا «غلط» را لمس کن.</div>';
+}
+function lapRow(l, sid) {
+  return `<div class="lap s4"><div data-act="editLap" data-sid="${sid}" data-id="${l.id}" style="cursor:pointer"><b>${esc(l.name)}</b><div class="muted small">${lapSub(l)}</div><div class="muted small">تجمعی ${C.fmt(l.cumulativeMs, false)}${l.readingMs ? " · خواندن " + C.fmt(l.readingMs, false) : ""}${l.reviewMs ? " · بررسی " + C.fmt(l.reviewMs, false) : ""}${l.reason ? " · " + esc(l.reason) : ""}</div></div><span class="t">${C.fmt(l.solveMs)}</span>${starBtnHtml(sid, l.id, l.id)}<button class="pill ${l.result}" data-act="cycle" data-sid="${sid}" data-id="${l.id}" aria-label="تغییر نتیجه">${C.RESULT_FA[l.result]}</button></div>`;
+}
+function renderLast() {
+  const l = session && session.laps[session.laps.length - 1];
+  $("lastCard").style.display = l ? "block" : "none"; if (!l) return;
+  $("lastPanel").innerHTML = `<div class="row between"><div><b>${esc(l.name)}</b> <span class="muted small">${lapSub(l)}</span></div><span class="row" style="gap:4px"><span class="lap"><span class="t" style="padding:0 6px">${C.fmt(l.solveMs)}</span></span>${starBtnHtml("active", l.id, l.id)}</span></div>
+  <div class="chips"><button class="chip${l.result === "correct" ? " on" : ""}" data-act="lastRes" data-v="correct">صحیح</button><button class="chip${l.result === "wrong" ? " on" : ""}" data-act="lastRes" data-v="wrong">غلط</button><button class="chip${l.result === "unanswered" ? " on" : ""}" data-act="lastRes" data-v="unanswered">نزده</button></div>
+  ${l.result === "wrong" ? `<div class="muted small">علت اشتباه (اختیاری)</div><div class="chips">${chipsHtml(C.REASONS, l.reason, "lastReason")}</div>` : ""}
+  <div class="muted small">دشواری (اختیاری)</div><div class="chips">${chipsHtml(C.DIFFICULTIES, l.difficulty, "lastDiff")}</div>
+  <button class="ghost" data-act="editLap" data-sid="active" data-id="${l.id}">جزئیات بیشتر، یادداشت، منبع و زمان‌ها</button>`;
+}
+function lastLap() { return session && session.laps[session.laps.length - 1]; }
+
+/* ---------- برگه (sheet) ---------- */
+function openSheet(title, body) { $("sheetTitle").textContent = title; $("sheetBody").innerHTML = body; $("sheet").classList.add("open"); $("sheet").querySelector(".box").scrollTop = 0; }
+function closeSheet() { $("sheet").classList.remove("open"); }
+const sval = g => { const e = $("sheetBody").querySelector(`[data-group="${g}"] .on`); return e ? e.dataset.v : ""; };
+$("sheetBody").addEventListener("click", e => {
+  const b = e.target.closest(".chips[data-group] .chip"); if (!b) return;
+  const grp = b.parentElement, was = b.classList.contains("on"), optional = grp.dataset.optional === "1";
+  grp.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); if (!(was && optional)) b.classList.add("on");
+});
+const grp = (label, name, items, sel, optional, map) => `<div class="group"><label>${label}</label><div class="chips" data-group="${name}" data-optional="${optional ? 1 : 0}">${items.map(x => `<button type="button" class="chip${(map ? map(x)[0] : x) === sel ? " on" : ""}" data-v="${esc(map ? map(x)[0] : x)}">${esc(map ? map(x)[1] : x)}</button>`).join("")}</div></div>`;
+const fld = (id, label, val, type, extra) => `<div class="field${extra && extra.full ? " full" : ""}"><label for="${id}">${label}</label><input id="${id}" type="${type || "text"}" ${type === "number" ? 'inputmode="decimal" step="any" min="0"' : ""} value="${esc(val)}"></div>`;
+
+function findLap(sid, id) { const s = sid === "active" ? session : db.sessions.find(x => x.id === sid); const l = s && s.laps.find(x => x.id === id); return l ? { s, l } : null; }
+function persistScope(sid) { if (sid === "active") persistActive(); else save(); }
+function editLap(sid, id) {
+  const f = findLap(sid, id); if (!f) return; const { l, s } = f;
+  openSheet("ویرایش " + l.name,
+    `<div class="fields">${fld("e_name", "نام تست", l.name, "text", { full: 1 })}
+     <div class="field"><label for="e_subject">درس</label><select id="e_subject">${C.SUBJECTS.map(x => `<option${x === (l.subject || s.subject) ? " selected" : ""}>${x}</option>`).join("")}</select></div>${fld("e_topic", "مبحث / فصل", l.topic)}</div>`
+    + grp("نتیجه", "result", C.RESULTS, l.result, false, x => [x, C.RESULT_FA[x]])
+    + grp("دشواری", "difficulty", C.DIFFICULTIES, l.difficulty, true)
+    + grp("علت اشتباه", "reason", C.REASONS, l.reason, true)
+    + `<div class="group"><button type="button" class="ghost" style="width:100%" id="e_star" data-act="starSheet" data-sid="${sid}" data-id="${id}">${C.isStarred(db, l.id) ? "★ ستاره‌دار (لمس برای حذف ستاره)" : "☆ افزودن به سؤالات جالب"}</button></div>`
+    + `<div class="fields">${fld("e_solve", "زمان حل (ثانیه)", secStr(l.solveMs), "number")}${fld("e_read", "زمان خواندن سؤال (ثانیه)", secStr(l.readingMs), "number")}${fld("e_review", "زمان بررسی/تصحیح (ثانیه)", secStr(l.reviewMs), "number")}${fld("e_source", "منبع تست", l.source)}
+     <div class="field full"><label for="e_note">یادداشت شخصی</label><textarea id="e_note">${esc(l.note)}</textarea></div></div>
+     <div class="row"><button data-act="saveLap" data-sid="${sid}" data-id="${id}" style="flex:1">ذخیره</button><button class="danger" data-act="delLap" data-sid="${sid}" data-id="${id}">حذف تست</button></div>
+     <div class="hint">تغییر زمان حل فقط همین تست را اصلاح می‌کند و زمان تست‌های دیگر دست‌نخورده می‌ماند.</div>`);
+}
+function saveLap(sid, id) {
+  const f = findLap(sid, id); if (!f) return; const { l } = f;
+  const nums = ["e_solve", "e_read", "e_review"].map(k => Number($(k).value));
+  if (nums.some(x => !Number.isFinite(x) || x < 0)) { toast("زمان‌ها باید عدد غیرمنفی باشند"); return; }
+  if (nums[1] > nums[0]) { toast("زمان خواندن نمی‌تواند از زمان حل بیشتر باشد"); return; }
+  l.name = $("e_name").value.trim() || l.name; l.subject = $("e_subject").value; l.topic = $("e_topic").value.trim();
+  l.result = sval("result") || "unanswered"; l.difficulty = sval("difficulty"); l.reason = sval("reason");
+  l.solveMs = Math.round(nums[0] * 1000); l.splitMs = l.solveMs; l.readingMs = Math.round(nums[1] * 1000); l.reviewMs = Math.round(nums[2] * 1000);
+  l.source = $("e_source").value.trim(); l.note = $("e_note").value.trim();
+  persistScope(sid); closeSheet(); toast("ذخیره شد"); refreshAfterEdit(sid);
+}
+function delLap(sid, id) {
+  const f = findLap(sid, id); if (!f || !confirm("«" + f.l.name + "» حذف شود؟ (زمانش به تست بعدی منتقل نمی‌شود؛ برای لمس اشتباه از «بازگردانی» استفاده کن.)")) return;
+  f.s.laps = f.s.laps.filter(x => x.id !== id); persistScope(sid); closeSheet(); refreshAfterEdit(sid);
+}
+function refreshAfterEdit(sid) { if (afterEdit) { const f = afterEdit; afterEdit = null; f(); return; } if (sid === "active") { renderLaps(); renderLast(); } else { showSession(sid); renderSessions(); } }
+function cycle(sid, id) { const f = findLap(sid, id); if (!f) return; const i = C.RESULTS.indexOf(f.l.result); f.l.result = C.RESULTS[(i + 1) % 3]; if (f.l.result !== "wrong") { /* علت را نگه می‌داریم تا با چرخش اتفاقی از دست نرود */ } persistScope(sid); if (sid === "active") { renderLaps(); renderLast(); } else { showSession(sid); renderSessions(); } }
+
+/* ---------- جلسات ---------- */
+function sessionFilter() {
+  const sub = $("fSubject").value, days = Number($("fRange").value), q = $("fText").value.trim().toLowerCase(), cut = days ? Date.now() - days * 864e5 : 0;
+  return db.sessions.filter(s => s.date >= cut && (!sub || C.sessionSubjects(s).includes(sub)) && (!q || (s.name + " " + s.topic + " " + s.laps.map(l => l.topic).join(" ")).toLowerCase().includes(q))).sort((a, b) => b.date - a.date);
+}
+function renderSessions() {
+  const arr = sessionFilter();
+  $("sessionList").innerHTML = arr.length ? arr.map(s => { const a = C.accuracy(s.laps); return `<div class="card"><div class="row between"><b>${esc(s.name)}</b><span class="pill">${esc(C.sessionSubjects(s).join("، "))}</span></div>
+   <div class="muted small">${fd(s.date)} · ${s.type === "timed" ? "آزمون زمان‌دار" : "تمرین آموزشی"}${s.topic ? " · " + esc(s.topic) : ""}</div>
+   <div class="row between" style="margin-top:9px"><span>${fa(s.laps.length)} تست · دقت ${pc(a)} · ${C.fmt(s.durationMs, false)}</span><div class="row"><button class="secondary" data-act="showSession" data-id="${s.id}">جزئیات</button></div></div></div>`; }).join("") : '<div class="empty card">جلسه‌ای با این فیلتر پیدا نشد.</div>';
+}
+function showSession(id, fresh) {
+  const s = db.sessions.find(x => x.id === id); if (!s) return;
+  openSheet(fresh ? "گزارش پایان جلسه" : s.name,
+    `<div class="row between" style="margin-bottom:10px"><span class="muted small">${fd(s.date)} · ${fa(s.laps.length)} تست · ${C.fmt(s.durationMs, false)}</span><div class="row"><button class="secondary" data-act="editSession" data-id="${id}">ویرایش جلسه</button></div></div>
+     <div class="report">${esc(C.makeReport(s, db.sessions, { fa, date: fd }))}</div>
+     <h3 style="margin-top:16px">تست‌ها (برای ویرایش لمس کن)</h3><div class="lap-list">${s.laps.map(l => lapRow(l, id)).join("")}</div>`);
+}
+function showResults(id) {
+  const s = db.sessions.find(x => x.id === id); if (!s) return;
+  openSheet("ثبت نتیجه تست‌ها", `<div class="hint" style="margin-bottom:8px">برای هر تست صحیح، غلط یا نزده را بزن؛ بعد گزارش را ببین.</div><div class="lap-list">${s.laps.map(l => `<div class="lap" style="grid-template-columns:1fr auto"><div><b>${esc(l.name)}</b> <span class="muted small">${lapSub(l)}</span><div class="t muted small" style="direction:ltr;text-align:right">${C.fmt(l.solveMs)}</div></div><div class="chips">${C.RESULTS.map(r => `<button class="chip${l.result === r ? " on" : ""}" data-act="setRes" data-id="${l.id}" data-sid="${id}" data-v="${r}">${C.RESULT_FA[r]}</button>`).join("")}</div></div>`).join("")}</div><button style="width:100%;margin-top:12px" data-act="showSession" data-id="${id}">مشاهده گزارش</button>`);
+}
+function editSession(id) {
+  const s = db.sessions.find(x => x.id === id); if (!s) return; const [y, m, d] = C.jalaliParts(s.date);
+  openSheet("ویرایش جلسه",
+    `<div class="fields">${fld("s_name", "نام جلسه", s.name, "text", { full: 1 })}
+     <div class="field"><label for="s_type">نوع</label><select id="s_type"><option value="timed"${s.type === "timed" ? " selected" : ""}>آزمون زمان‌دار</option><option value="learning"${s.type === "learning" ? " selected" : ""}>تمرین آموزشی</option></select></div>
+     <div class="field"><label for="s_subject">درس اصلی</label><select id="s_subject">${C.SUBJECTS.map(x => `<option${x === s.subject ? " selected" : ""}>${x}</option>`).join("")}</select></div>
+     ${fld("s_topic", "مبحث پیش‌فرض", s.topic, "text", { full: 1 })}</div>
+     <div class="group"><label>تاریخ شمسی (سال / ماه / روز)</label><div class="fields" style="grid-template-columns:1.3fr 1fr 1fr"><input id="s_y" type="number" inputmode="numeric" value="${y}"><input id="s_m" type="number" inputmode="numeric" value="${m}"><input id="s_d" type="number" inputmode="numeric" value="${d}"></div></div>
+     <div class="row"><button style="flex:1" data-act="saveSession" data-id="${id}">ذخیره</button><button class="danger" data-act="delSession" data-id="${id}">حذف جلسه</button></div>`);
+}
+function saveSession(id) {
+  const s = db.sessions.find(x => x.id === id); if (!s) return;
+  const y = Number($("s_y").value), m = Number($("s_m").value), d = Number($("s_d").value);
+  if (!C.validJalali(y, m, d)) { toast("تاریخ شمسی معتبر نیست"); return; }
+  s.name = $("s_name").value.trim() || s.name; s.type = $("s_type").value; s.subject = $("s_subject").value; s.topic = $("s_topic").value.trim(); s.date = C.withJalaliDate(s.date, y, m, d);
+  save(); toast("ذخیره شد"); showSession(id); renderSessions();
+}
+function delSession(id) { const s = db.sessions.find(x => x.id === id); if (!s || !confirm("جلسه «" + s.name + "» و همه تست‌هایش حذف شود؟")) return; db.sessions = db.sessions.filter(x => x.id !== id); save(); closeSheet(); renderSessions(); }
+
+/* ---------- نمودار ---------- */
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function chart(cv, pts, o) {
+  o = o || {}; const w = cv.clientWidth || 300, h = 190, dpr = window.devicePixelRatio || 1; cv.width = w * dpr; cv.height = h * dpr;
+  const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h); x.direction = "ltr";
+  const L = 34, R = 10, T = 14, B = 24, vals = pts.filter(p => p.v != null).map(p => p.v);
+  let min = o.min != null ? o.min : 0, max = o.max != null ? o.max : Math.max(10, Math.ceil(Math.max(0, ...vals) * 1.15));
+  x.font = "10px sans-serif"; x.textAlign = "right"; x.textBaseline = "middle";
+  for (let i = 0; i <= 4; i++) { const v = min + (max - min) * i / 4, y = T + (h - T - B) * (1 - i / 4); x.strokeStyle = cssv("--line"); x.lineWidth = 1; x.beginPath(); x.moveTo(L, y); x.lineTo(w - R, y); x.stroke(); x.fillStyle = cssv("--muted"); x.fillText(fa(Math.round(v)), L - 5, y); }
+  if (!vals.length) { x.fillStyle = cssv("--muted"); x.textAlign = "center"; x.font = "12px sans-serif"; x.fillText("داده‌ای برای نمایش نیست", w / 2, h / 2); return; }
+  const px = i => L + (w - L - R) * (pts.length === 1 ? .5 : i / (pts.length - 1)), py = v => T + (h - T - B) * (1 - (v - min) / (max - min));
+  x.strokeStyle = cssv("--accent"); x.lineWidth = 2.5; x.lineJoin = "round"; x.beginPath(); let pen = false;
+  pts.forEach((p, i) => { if (p.v == null) { pen = false; return; } pen ? x.lineTo(px(i), py(p.v)) : x.moveTo(px(i), py(p.v)); pen = true; }); x.stroke();
+  x.fillStyle = cssv("--accent"); pts.forEach((p, i) => { if (p.v == null) return; x.beginPath(); x.arc(px(i), py(p.v), 3.5, 0, 6.3); x.fill(); });
+  x.fillStyle = cssv("--muted"); x.textBaseline = "top"; x.textAlign = "left"; if (pts[0].label) x.fillText(pts[0].label, L, h - B + 8); x.textAlign = "right"; if (pts.length > 1 && pts[pts.length - 1].label) x.fillText(pts[pts.length - 1].label, w - R, h - B + 8);
+  const lp = pts.map((p, i) => [p, i]).filter(a => a[0].v != null).pop(); x.fillStyle = cssv("--ink"); x.font = "bold 11px sans-serif"; x.textAlign = "center"; x.textBaseline = "bottom"; x.fillText(fa(lp[0].v, o.dec || 0), Math.min(w - 16, Math.max(L + 8, px(lp[1]))), py(lp[0].v) - 6);
+}
+
+/* ---------- خانه ---------- */
+function stat(v, l) { return `<div class="stat"><b>${v}</b><span>${l}</span></div>`; }
+function home() {
+  $("todayText").textContent = fd(Date.now());
+  const laps = C.flatLaps(db.sessions), st = C.timeStats(laps);
+  $("homeStats").innerHTML = stat(fa(laps.length), "کل تست‌ها") + stat(pc(C.accuracy(laps)), "دقت پاسخ‌ها") + stat(laps.length ? C.fmt(st.avg, false) : "—", "میانگین زمان تست") + stat(fa(db.sessions.length), "جلسه ثبت‌شده");
+  const v = C.speedAccuracy(laps); $("homeVerdict").innerHTML = `<div class="verdict ${v.kind}">${esc(v.text)}</div>`;
+  $("homeSubjects").innerHTML = C.SUBJECTS.map(s => `<button class="chip" data-act="quickSubject" data-v="${esc(s)}">${esc(s)}</button>`).join("");
+  chart($("homeChart"), sessionSeries(db.sessions.slice().sort((a, b) => b.date - a.date).slice(0, 10).reverse(), "acc"), { max: 100 });
+  const age = db.lastBackupAt ? (Date.now() - db.lastBackupAt) / 864e5 : Infinity, warn = db.sessions.length && age > 7;
+  $("backupWarn").style.display = warn ? "block" : "none"; $("backupWarnText").textContent = db.lastBackupAt ? "آخرین پشتیبان " + fa(Math.floor(age)) + " روز پیش بوده. از بخش «اطلاعات» پشتیبان بگیر." : "هنوز پشتیبان نگرفته‌ای. از بخش «اطلاعات» یک فایل JSON ذخیره کن.";
+  homeTime(); homeGoals();
+}
+function sessionSeries(sessions, kind, subject) {
+  return sessions.map(s => { const ls = s.laps.filter(l => !subject || (l.subject || s.subject) === subject); if (!ls.length) return null; return { v: kind === "acc" ? C.accuracy(ls) : (C.timeStats(ls).avg / 1000 || null), label: fd(s.date).slice(2) }; }).filter(Boolean);
+}
+
+/* ---------- تحلیل ---------- */
+function analysis() {
+  const sub = $("aSubject").value, days = Number($("aRange").value), type = $("aType").value, cut = days ? Date.now() - days * 864e5 : 0;
+  const sessions = db.sessions.filter(s => s.date >= cut && (!type || s.type === type)).sort((a, b) => a.date - b.date);
+  const all = C.flatLaps(sessions), laps = sub ? all.filter(l => l.subject === sub) : all;
+  const st = C.timeStats(laps), cw = C.compareCorrectWrong(laps);
+  $("aStats").innerHTML = stat(fa(laps.length), "تعداد تست") + stat(pc(C.accuracy(laps)), "درصد صحیح از پاسخ‌ها") + stat(fa(C.correctPerMinute(laps), 2), "صحیح در دقیقه") + stat(laps.length ? C.fmt(st.avg, false) : "—", "میانگین زمان") + stat(laps.length ? C.fmt(st.med, false) : "—", "میانه زمان") + stat(laps.length ? C.fmt(st.min, false) : "—", "کمترین زمان") + stat(laps.length ? C.fmt(st.max, false) : "—", "بیشترین زمان") + stat(cw.nCorrect ? C.fmt(cw.correctAvg, false) : "—", "میانگین زمان صحیح‌ها") + stat(cw.nWrong ? C.fmt(cw.wrongAvg, false) : "—", "میانگین زمان غلط‌ها");
+  const v = C.speedAccuracy(laps); $("aVerdict").innerHTML = `<div class="verdict ${v.kind}">${esc(v.text)}</div>`;
+  $("aVerdictNums").textContent = v.prev ? `نیمه اول: دقت ${pc(v.prev.acc)}، میانگین ${C.fmt(v.prev.avg, false)}، ${fa(v.prev.cpm, 2)} صحیح/دقیقه  ←  نیمه دوم: دقت ${pc(v.rec.acc)}، میانگین ${C.fmt(v.rec.avg, false)}، ${fa(v.rec.cpm, 2)} صحیح/دقیقه` : "";
+  chart($("cAcc"), sessionSeries(sessions, "acc", sub), { max: 100 }); chart($("cTime"), sessionSeries(sessions, "time", sub), { dec: 0 });
+  const ss = C.subjectSummary(all);
+  $("aSubjects").innerHTML = ss.some(r => r.n) ? `<table><tr><th>درس</th><th class="n">تست</th><th class="n">دقت</th><th class="n">میانگین زمان</th><th class="n">صحیح/دقیقه</th></tr>${ss.map(r => `<tr><td>${esc(r.subject)}</td><td class="n">${fa(r.n)}</td><td class="n">${pc(r.acc)}</td><td class="n">${r.n ? C.fmt(r.avg, false) : "—"}</td><td class="n">${r.n ? fa(r.cpm, 2) : "—"}</td></tr>`).join("")}</table>` : '<div class="empty">داده‌ای نیست.</div>';
+  const rd = C.readingStats(laps);
+  $("aReading").innerHTML = rd.n ? `<div class="grid">${stat(C.fmt(rd.avgReading, false), "میانگین زمان خواندن") + stat(C.fmt(rd.avgSolve, false), "میانگین زمان حل (بدون خواندن)") + stat(fa(rd.share) + "٪", "سهم خواندن از کل زمان تست") + stat(fa(rd.coverage) + "٪", "تست‌هایی که خواندنشان ثبت شده")}</div><div class="hint" style="margin-top:8px">${rd.share >= 35 ? "بیش از یک‌سوم زمان صرف خواندن صورت سؤال می‌شود؛ تمرین خواندن هدفمند (معلوم‌ها و خواسته) می‌تواند سرعت را بالا ببرد." : "زمان خواندن در حد معقول است؛ بخش اصلی زمان صرف حل می‌شود."}</div>` : '<div class="empty">هنوز زمان خواندنی ثبت نشده. هنگام تست، بعد از خواندن صورت سؤال «خواندم» را بزن.</div>';
+  const ol = C.outliers(laps).slice(0, 8);
+  $("aOutliers").innerHTML = ol.length ? ol.map(o => `<div class="lap" style="margin-bottom:6px"><div><b>${esc(o.lap.name)}</b><div class="muted small">${esc(o.lap.subject)}${o.lap.topic ? " · " + esc(o.lap.topic) : ""} · ${fd(o.lap.sessionDate)}</div></div><span class="t">${C.fmt(o.lap.solveMs)}</span><span class="pill ${o.lap.result}">${fa(o.ratio, 1)}× میانه</span></div>`).join("") : '<div class="empty">تست غیرعادی‌ای دیده نشد (یا داده کافی نیست؛ دست‌کم ۳ تست از هر درس لازم است).</div>';
+  const rc = C.reasonCounts(laps), mx = rc.length ? rc[0][1] : 1;
+  $("aReasons").innerHTML = rc.length ? rc.map(([r, n]) => `<div class="rb"><span>${esc(r)}</span><div class="bar"><i style="width:${n / mx * 100}%;background:var(--bad-solid)"></i></div><b>${fa(n)}</b></div>`).join("") : '<div class="empty">تست غلطی ثبت نشده است.</div>';
+  const tp = C.topicProgress(laps).slice(0, 12), TL = { up: ["بهبود", "correct"], "up-slow": ["دقت بهتر، کندتر", "unanswered"], down: ["افت", "wrong"], flat: ["ثابت", "unanswered"], insufficient: ["داده کم", "unanswered"] };
+  $("aTopics").innerHTML = tp.length ? tp.map(t => `<div class="lap" style="margin-bottom:6px"><div><b>${esc(t.topic)}</b><div class="muted small">${esc(t.subject)} · ${fa(t.n)} تست · دقت ${pc(t.acc)}${t.dAcc != null ? " · تغییر دقت " + (t.dAcc >= 0 ? "+" : "") + fa(t.dAcc) : ""}</div></div><span class="t">${t.n ? C.fmt(t.avg, false) : ""}</span><span class="pill ${TL[t.trend][1]}">${TL[t.trend][0]}</span></div>`).join("") : '<div class="empty">برای دیدن روند هر مبحث، هنگام ثبت جلسه «مبحث» را پر کن (دست‌کم ۶ تست از یک مبحث).</div>';
+  const last = sessions[sessions.length - 1]; $("aReport").textContent = last ? C.makeReport(last, db.sessions, { fa, date: fd }) : "هنوز جلسه‌ای ثبت نشده است.";
+  timeAnalysis(sub); predictUi();
+}
+
+/* ---------- داده‌ها ---------- */
+function download(name, content, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function exportJson() { db.lastBackupAt = Date.now(); save(); download("testyar-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(db, null, 2), "application/json"); renderData(); }
+function exportCsv() { download("testyar-tests.csv", "﻿" + C.toCsv(db), "text/csv;charset=utf-8"); }
+function renderData() {
+  $("backupInfo").textContent = db.lastBackupAt ? "آخرین پشتیبان: " + fd(db.lastBackupAt) : "هنوز پشتیبانی گرفته نشده است."; $("backupInfo").className = "verdict " + (db.lastBackupAt ? "flat" : "watch");
+  if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => $("storageInfo").textContent = p ? "ذخیره‌سازی پایدار فعال است؛ مرورگر داده را خودکار پاک نمی‌کند." : "ذخیره‌سازی پایدار تأیید نشده؛ با نصب برنامه روی صفحه اصلی و گرفتن پشتیبان، خطر از دست رفتن داده کمتر می‌شود.");
+  else $("storageInfo").textContent = "وضعیت ذخیره‌سازی در این مرورگر قابل بررسی نیست.";
+  renderDataV3();
+}
+$("importFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const r = C.validateBackup(JSON.parse(await f.text())); if (!r.ok) throw new Error(r.error); importSheet(r.db); }
+  catch (err) { alert("فایل پشتیبان معتبر نیست: " + err.message); }
+  e.target.value = "";
+};
+function theme() { const d = db.theme === "dark"; document.documentElement.dataset.theme = d ? "dark" : "light"; document.querySelector('meta[name="theme-color"]').content = d ? "#060606" : "#ffffff"; $("themeBtn").textContent = d ? "☀" : "◐"; sset("testyar.theme", d ? "dark" : "light"); }
+function toggleTheme() { db.theme = db.theme === "dark" ? "light" : "dark"; save(); theme(); go(page); }
+$("themeBtn").onclick = toggleTheme; $("themeToggle").onclick = toggleTheme;
+async function clearAll() {
+  if (!confirm("همه جلسه‌های تست، جلسه‌های یادگیری، سؤالات جالب و برنامه‌های مطالعاتی (با عکس‌ها) برای همیشه حذف شوند؟")) return;
+  if (!confirm("مطمئنی؟ این کار برگشت‌پذیر نیست (مگر اینکه پشتیبان داشته باشی).")) return;
+  try { await IDB.clear(); } catch (e) {}
+  db = { v: C.DB_VERSION, theme: db.theme, lastBackupAt: db.lastBackupAt, sessions: [], learn: [], stars: [], plans: [], settings: db.settings }; save(); toast("اطلاعات حذف شد"); go(page);
+}
+
+
+/* =====================================================================
+   نسخه ۳ — تایمر یادگیری، سؤالات جالب، برنامه‌های مطالعاتی (IndexedDB)، پشتیبان‌گیری
+   ===================================================================== */
+const dur = ms => C.fmtDur(ms, faDigits);
+const norm = s => String(s == null ? "" : s).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase();
+let afterEdit = null;
+function anyRunning() { return running || (L && L.running); }
+function syncWake() { if (anyRunning()) lockScreen(); else unlockScreen(); }
+const chipRow = (items, sel, act) => items.map(([v, t]) => `<button class="chip${v === sel ? " on" : ""}" data-act="${act}" data-v="${esc(v)}">${esc(t)}</button>`).join("");
+
+/* ---------- انتخاب تاریخ شمسی (سه لیست) ---------- */
+function jfield(p, ts, label) {
+  const [y, m, d] = C.jalaliParts(ts), cy = C.jalaliParts(Date.now())[0], y0 = Math.min(cy - 2, y), y1 = Math.max(cy + 3, y);
+  let ys = "", ds = ""; for (let i = y0; i <= y1; i++) ys += `<option value="${i}"${i === y ? " selected" : ""}>${faDigits(i)}</option>`;
+  for (let i = 1; i <= 31; i++) ds += `<option value="${i}"${i === d ? " selected" : ""}>${faDigits(i)}</option>`;
+  const ms = C.MONTHS_FA.map((n, i) => `<option value="${i + 1}"${i + 1 === m ? " selected" : ""}>${n}</option>`).join("");
+  return `<div class="group"><label>${label}</label><div class="jd"><select id="${p}_d" aria-label="روز">${ds}</select><select id="${p}_m" aria-label="ماه">${ms}</select><select id="${p}_y" aria-label="سال">${ys}</select></div></div>`;
+}
+const jval = p => [Number($(p + "_y").value), Number($(p + "_m").value), Number($(p + "_d").value)];
+function fixJDays(p) {
+  const y = Number($(p + "_y").value), m = Number($(p + "_m").value), max = m <= 6 ? 31 : m <= 11 ? 30 : (C.validJalali(y, 12, 30) ? 30 : 29), sel = $(p + "_d");
+  Array.from(sel.options).forEach(o => { o.disabled = o.hidden = Number(o.value) > max; });
+  if (Number(sel.value) > max) sel.value = String(max);
+}
+$("sheetBody").addEventListener("change", e => {
+  const id = e.target.id || ""; const mt = id.match(/^(.*)_(y|m)$/); if (mt && $(mt[1] + "_d")) fixJDays(mt[1]);
+  if (id === "p_file") planPreview(e.target.files[0]);
+});
+
+/* =====================================================================
+   ۱) تایمر مستقل یادگیری و مطالعه
+   ===================================================================== */
+const LKEY = "testyar.learn.active.v1";
+let L = null, ltick = null, learnSubject = C.SUBJECTS[0], lSaving = false, lNotice = "";
+const lElapsed = () => L ? C.elapsedAt(L.acc, L.running ? L.startWall : null, Date.now()) : 0;
+function lPersist() { if (!L) { sdel(LKEY); return; } sset(LKEY, JSON.stringify(L)); }
+(function lRestore() {
+  try {
+    const o = JSON.parse(sget(LKEY) || "null");
+    if (o && typeof o === "object" && Number.isFinite(Number(o.acc))) {
+      L = { id: String(o.id || C.uid()), subject: C.SUBJECTS.includes(o.subject) ? o.subject : C.SUBJECTS[0], name: String(o.name || ""), topic: String(o.topic || ""), acc: Math.max(0, Number(o.acc)), running: !!o.running && Number.isFinite(Number(o.startWall)) && Number(o.startWall) > 0, startWall: Number(o.startWall) || 0, startedAt: Number(o.startedAt) || Date.now(), blockStart: Math.max(0, Number(o.blockStart) || 0), brk: Number(o.brk) || 0 };
+      learnSubject = L.subject;
+      if (L.running) lNotice = "تایمر یادگیری در پس‌زمینه ادامه داشت (" + C.fmtHMS(lElapsed()) + ").";
+    }
+  } catch (e) { L = null; }
+})();
+function startLTick() { clearInterval(ltick); ltick = setInterval(updateLearnClock, 250); }
+function stopLTick() { clearInterval(ltick); ltick = null; }
+function updateLearnClock() {
+  pomoTick();
+  const e = lElapsed(); if (page === "learn") { $("lClock").textContent = C.fmtHMS(e); pomoText(); }
+  updatePills();
+}
+function updatePills() {
+  const pl = $("pillL"), pt = $("pillT");
+  const showL = !!L && page !== "learn", showT = !!session && page !== "timer" && (running || acc > 0);
+  pl.style.display = showL ? "inline-block" : "none"; pt.style.display = showT ? "inline-block" : "none";
+  if (showL) pl.textContent = "✎ " + C.fmtHMS(lElapsed()) + (L.running ? "" : " ⏸");
+  if (showT) pt.textContent = "⏱ " + C.fmt(elapsed(), false) + (running ? "" : " ⏸");
+}
+function readLearnInputs() { if (!L) return; L.name = $("lName").value.trim(); L.topic = $("lTopic").value.trim(); L.subject = learnSubject; }
+function lStart() {
+  if (!L) { L = { id: C.uid(), subject: learnSubject, name: "", topic: "", acc: 0, running: false, startWall: 0, startedAt: Date.now() }; }
+  if (L.running) return;
+  L.blockStart = L.acc; L.brk = 0; ensureAudio();
+  readLearnInputs(); L.running = true; L.startWall = Date.now(); if (!L.acc) L.startedAt = Date.now();
+  lPersist(); startLTick(); syncWake(); renderLearn();
+}
+function lPause() {
+  if (!L || !L.running) return;
+  L.acc = lElapsed(); L.running = false; L.startWall = 0; lPersist(); stopLTick(); syncWake(); renderLearn();
+}
+function lDiscard() {
+  if (!L) return; if (!confirm("جلسه یادگیری جاری (" + C.fmtHMS(lElapsed()) + ") دور ریخته شود؟")) return;
+  stopLTick(); L = null; lPersist(); syncWake(); $("lName").value = ""; $("lTopic").value = ""; renderLearn();
+}
+function learnForm(mode, rec) {
+  const ms = rec.durationMs, h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+  return `<div class="fields">
+    <div class="field full"><label for="l_name">نام جلسه</label><input id="l_name" value="${esc(rec.name)}"></div>
+    <div class="field"><label for="l_subject">درس</label><select id="l_subject">${C.SUBJECTS.map(x => `<option${x === rec.subject ? " selected" : ""}>${x}</option>`).join("")}</select></div>
+    <div class="field"><label for="l_topic">مبحث</label><input id="l_topic" value="${esc(rec.topic)}"></div>
+    <div class="field"><label for="l_h">مدت: ساعت</label><input id="l_h" type="number" inputmode="numeric" min="0" step="1" value="${h}" data-orig="${h}"></div>
+    <div class="field"><label for="l_m">مدت: دقیقه</label><input id="l_m" type="number" inputmode="numeric" min="0" max="59" step="1" value="${m}" data-orig="${m}"></div>
+    <div class="field full"><label for="l_note">یادداشت (اختیاری)</label><textarea id="l_note">${esc(rec.note)}</textarea></div></div>
+    ${mode === "finish" ? "" : jfield("l_dt", rec.date, "تاریخ شمسی جلسه")}
+    <div class="row"><button style="flex:1" data-act="lCommit" data-mode="${mode}" data-id="${esc(rec.id)}" id="l_save">${mode === "finish" ? "ذخیره جلسه" : "ذخیره"}</button>${mode === "edit" ? `<button class="danger" data-act="lDel" data-id="${esc(rec.id)}">حذف جلسه</button>` : ""}</div>
+    ${mode === "finish" ? `<div class="hint">اگر تایمر را فراموش کرده بودی، مدت را همین‌جا اصلاح کن. با «✕» جلسه ذخیره نمی‌شود و تایمر متوقف می‌ماند.</div>` : ""}`;
+}
+function lFinish() {
+  if (!L) { toast("جلسه یادگیری در جریان نیست"); return; }
+  readLearnInputs(); lPause();
+  const ms = lElapsed();
+  if (ms < 1000) { if (confirm("مدت ثبت‌شده کمتر از یک ثانیه است. جلسه دور ریخته شود؟")) { L = null; lPersist(); renderLearn(); } return; }
+  openSheet("پایان جلسه یادگیری", learnForm("finish", { id: L.id, name: L.name, subject: L.subject, topic: L.topic, note: "", date: L.startedAt, durationMs: ms }));
+}
+function lCommit(mode, id) {
+  if (lSaving) return;
+  const hv = $("l_h"), mv = $("l_m"), h = Number(hv.value), m = Number(mv.value);
+  if (![h, m].every(x => Number.isFinite(x) && x >= 0)) { toast("مدت باید عدد غیرمنفی باشد"); return; }
+  let ms;
+  if (mode === "finish" && hv.value === hv.dataset.orig && mv.value === mv.dataset.orig) ms = lElapsed();   // دست‌نخورده → زمان دقیق
+  else if (mode === "edit" && hv.value === hv.dataset.orig && mv.value === mv.dataset.orig) ms = (db.learn.find(x => x.id === id) || {}).durationMs || 0;
+  else ms = Math.round((h * 60 + m) * 60000);
+  if (ms < 1000) { toast("مدت جلسه باید بیشتر از صفر باشد"); return; }
+  let date;
+  if (mode === "finish") date = L ? L.startedAt : Date.now();
+  else {
+    const [y, mo, d] = jval("l_dt"); if (!C.validJalali(y, mo, d)) { toast("تاریخ شمسی معتبر نیست"); return; }
+    const old = db.learn.find(x => x.id === id); date = C.withJalaliDate(old ? old.date : Date.now(), y, mo, d);
+  }
+  const old = db.learn.find(x => x.id === id);
+  const rec = C.normalizeLearn({ id: mode === "manual" ? C.uid() : id, name: $("l_name").value.trim(), subject: $("l_subject").value, topic: $("l_topic").value.trim(), note: $("l_note").value.trim(), date, durationMs: ms, createdAt: old ? old.createdAt : Date.now() });
+  lSaving = true; $("l_save").disabled = true;
+  try {
+    const prev = db.learn.slice();
+    db.learn = db.learn.filter(x => x.id !== rec.id); db.learn.push(rec);          // upsert با شناسه → هرگز دوبار ثبت نمی‌شود
+    if (!save()) { db.learn = prev; $("l_save").disabled = false; return; }
+    if (mode === "finish") { stopLTick(); L = null; lPersist(); syncWake(); $("lName").value = ""; $("lTopic").value = ""; }
+    closeSheet(); toast("جلسه یادگیری ذخیره شد · " + dur(ms)); renderLearn();
+  } finally { lSaving = false; }
+}
+function lDel(id) {
+  const x = db.learn.find(q => q.id === id); if (!x || !confirm("جلسه یادگیری «" + (x.name || x.subject) + "» حذف شود؟")) return;
+  db.learn = db.learn.filter(q => q.id !== id); save(); closeSheet(); renderLearn();
+}
+function renderLearn() {
+  $("lSubjectChips").innerHTML = chipRow(C.SUBJECTS.map(s => [s, s]), learnSubject, "lSubject");
+  if (L) { if (document.activeElement !== $("lName")) $("lName").value = L.name; if (document.activeElement !== $("lTopic")) $("lTopic").value = L.topic; }
+  const st = !L ? "آماده" : L.running ? "در حال یادگیری" : L.brk ? "استراحت" : "متوقف";
+  $("lState").textContent = st; $("lClock").textContent = C.fmtHMS(lElapsed());
+  $("lStarted").textContent = L ? "شروع جلسه: " + fd(L.startedAt) + " · " + new Date(L.startedAt).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" }) : "";
+  $("lControls").innerHTML = !L ? `<button class="full startbtn" data-act="lStart">شروع</button>`
+    : L.running ? `<button class="ghost" data-act="lPause">⏸ توقف</button><button data-act="lFinish">پایان و ذخیره</button>`
+      : `<button data-act="lStart">ادامه</button><button class="secondary" data-act="lFinish">پایان و ذخیره</button><button class="danger full" data-act="lDiscard">دور انداختن جلسه</button>`;
+  const rows = C.learnByPeriod(db.learn, Date.now());
+  $("lTotals").innerHTML = `<table><tr><th>درس</th><th class="n">امروز</th><th class="n">این هفته</th><th class="n">این ماه</th><th class="n">کل</th></tr>${rows.map(r => `<tr class="${r.subject === "مجموع" ? "tot" : ""}"><td>${esc(r.subject)}</td><td class="n">${dur(r.day)}</td><td class="n">${dur(r.week)}</td><td class="n">${dur(r.month)}</td><td class="n">${dur(r.all)}</td></tr>`).join("")}</table><div class="hint" style="margin-top:6px">هفته از شنبه شروع می‌شود. این جدول فقط زمان یادگیری است و شامل زمان حل یا بررسی تست نیست.</div>`;
+  const fsel = $("lFilter"); if (!fsel.options.length) fsel.innerHTML = '<option value="">همه درس‌ها</option>' + C.SUBJECTS.map(s => `<option>${s}</option>`).join("");
+  const arr = db.learn.filter(x => !fsel.value || x.subject === fsel.value).sort((a, b) => b.date - a.date);
+  $("lHistory").innerHTML = arr.length ? arr.slice(0, 150).map(x => `<div class="lap" style="margin-bottom:7px"><div><b>${esc(x.name || x.subject)}</b><div class="muted small">${esc(x.subject)}${x.topic ? " · " + esc(x.topic) : ""} · ${fd(x.date)}</div>${x.note ? `<div class="muted small">${esc(x.note)}</div>` : ""}</div><span class="t">${C.fmtHMS(x.durationMs)}</span><button class="secondary" data-act="lEdit" data-id="${x.id}">ویرایش</button></div>`).join("") + (arr.length > 150 ? `<div class="hint">فقط ۱۵۰ جلسه آخر نمایش داده می‌شود.</div>` : "") : '<div class="empty">هنوز جلسه یادگیری‌ای ثبت نشده است.</div>';
+  pomoRender(); updatePills();
+}
+["lName", "lTopic"].forEach(id => $(id).addEventListener("input", () => { if (L) { readLearnInputs(); lPersist(); } }));
+$("lFilter").onchange = renderLearn;
+
+/* =====================================================================
+   ۲) سؤالات جالب ⭐
+   ===================================================================== */
+let starFilter = "", starSort = "new", starQ = "";
+const lapMap = () => { const m = {}; db.sessions.forEach(s => s.laps.forEach(l => { m[l.id] = { s, l, sid: s.id }; })); if (session) session.laps.forEach(l => { if (!m[l.id]) m[l.id] = { s: session, l, sid: "active" }; }); return m; };
+function starToggle(sid, id) {
+  const f = findLap(sid, id); if (!f) return null;
+  let on;
+  if (C.isStarred(db, f.l.id)) { C.removeStar(db, f.l.id); on = false; toast("از سؤالات جالب حذف شد"); }
+  else { C.addStar(db, f.s, f.l); on = true; toast("★ به سؤالات جالب اضافه شد"); }
+  save(); return on;
+}
+function starBtnHtml(sid, id, lapId) { return `<button class="starbtn${C.isStarred(db, lapId) ? " on" : ""}" data-act="star" data-sid="${sid}" data-id="${id}" aria-label="سؤال جالب">${C.isStarred(db, lapId) ? "★" : "☆"}</button>`; }
+function starView(st, map) { const f = map[st.lapId]; return { st, snap: f ? C.snapOf(f.s, f.l) : st.snap, live: f || null }; }
+function starsFiltered() {
+  const map = lapMap(), q = norm(starQ.trim());
+  let arr = db.stars.map(st => starView(st, map)).filter(v => (!starFilter || v.snap.subject === starFilter) && (!q || norm([v.snap.topic, v.snap.number, v.snap.name, v.snap.source, v.st.note].join(" ")).includes(q)));
+  const dkey = v => v.snap.createdAt || v.st.starredAt;
+  if (starSort === "old") arr.sort((a, b) => dkey(a) - dkey(b));
+  else if (starSort === "subject") arr.sort((a, b) => C.SUBJECTS.indexOf(a.snap.subject) - C.SUBJECTS.indexOf(b.snap.subject) || a.snap.number - b.snap.number);
+  else if (starSort === "diff") arr.sort((a, b) => (C.DIFF_RANK[b.snap.difficulty] || 0) - (C.DIFF_RANK[a.snap.difficulty] || 0) || dkey(b) - dkey(a));
+  else arr.sort((a, b) => dkey(b) - dkey(a));
+  return arr;
+}
+function renderStars() {
+  $("starCount").textContent = fa(db.stars.length) + " سؤال";
+  $("starChips").innerHTML = chipRow([["", "همه"]].concat(C.SUBJECTS.map(s => [s, s])), starFilter, "starFilter");
+  const arr = starsFiltered();
+  $("starList").innerHTML = arr.length ? arr.map(v => { const s = v.snap; return `<div class="card scard" data-act="starOpen" data-id="${esc(v.st.lapId)}">
+    <div class="row between"><b>★ ${esc(s.name || "تست " + s.number)}</b><span class="pill ${s.result}">${C.RESULT_FA[s.result]}</span></div>
+    <div style="margin-top:6px"><span class="tag">${esc(s.subject)}</span>${s.topic ? `<span class="tag">${esc(s.topic)}</span>` : ""}${s.difficulty ? `<span class="tag">${esc(s.difficulty)}</span>` : ""}${s.source ? `<span class="tag">منبع: ${esc(s.source)}</span>` : ""}</div>
+    <div class="muted small" style="margin-top:6px">زمان حل ${C.fmt(s.solveMs, false)} · ثبت ${s.createdAt ? fd(s.createdAt) : fd(v.st.starredAt)}${v.live ? "" : " · تست اصلی حذف شده"}</div>
+    ${v.st.note ? `<div class="note">${esc(v.st.note)}</div>` : ""}</div>`; }).join("") : `<div class="empty card">${db.stars.length ? "موردی با این فیلتر پیدا نشد." : "هنوز سؤالی ستاره‌دار نشده. هنگام ثبت یا ویرایش هر تست، روی ☆ بزن."}</div>`;
+}
+function starDetail(lapId) {
+  const st = db.stars.find(x => x.lapId === lapId); if (!st) { closeSheet(); return; }
+  const v = starView(st, lapMap()), s = v.snap;
+  const kv = (k, x) => `<dt>${k}</dt><dd>${x === "" || x == null ? "—" : x}</dd>`;
+  const saved = v.live && v.live.sid !== "active" ? v.live.s : null;
+  openSheet("★ " + (s.name || "تست " + s.number),
+    `<h3>مشخصات سؤال</h3><dl class="kv">${kv("درس", esc(s.subject)) + kv("مبحث", esc(s.topic)) + kv("شماره سؤال", faDigits(s.number)) + kv("نتیجه", C.RESULT_FA[s.result]) + kv("درجه سختی", esc(s.difficulty)) + kv("علت اشتباه", esc(s.reason)) + kv("زمان حل", C.fmt(s.solveMs)) + kv("زمان خواندن", s.readingMs ? C.fmt(s.readingMs) : "") + kv("زمان بررسی", s.reviewMs ? C.fmt(s.reviewMs) : "") + kv("منبع", esc(s.source)) + kv("تاریخ ثبت تست", s.createdAt ? fd(s.createdAt) : "") + kv("یادداشت تست", esc(s.note))}</dl>
+     <h3 style="margin-top:16px">جلسه اصلی ${v.live ? "" : '<span class="tag">حذف شده</span>'}</h3><dl class="kv">${kv("نام جلسه", esc(s.sessionName)) + kv("نوع", s.sessionType === "timed" ? "آزمون زمان‌دار" : "تمرین آموزشی") + kv("تاریخ جلسه", s.sessionDate ? fd(s.sessionDate) : "") + kv("مدت جلسه", s.sessionDurationMs ? C.fmt(s.sessionDurationMs, false) : (v.live && v.live.sid === "active" ? "جلسه هنوز در جریان است" : ""))}</dl>
+     ${v.live ? "" : '<div class="hint">جلسه یا تست اصلی حذف شده؛ اطلاعات ذخیره‌شده‌ی سؤال نمایش داده می‌شود.</div>'}
+     <div class="group" style="margin-top:14px"><label for="st_note">یادداشت اختصاصی من (جدا از یادداشت تست)</label><textarea id="st_note" placeholder="چرا این سؤال جالب بود؟">${esc(st.note)}</textarea></div>
+     <div class="row"><button style="flex:1" data-act="starNote" data-id="${esc(lapId)}">ذخیره یادداشت</button><button class="danger" data-act="starRemove" data-id="${esc(lapId)}">حذف ستاره</button></div>
+     <div class="row" style="margin-top:10px">${v.live ? `<button class="secondary" data-act="starEdit" data-sid="${v.live.sid}" data-id="${esc(lapId)}">ویرایش تست</button>` : ""}${saved ? `<button class="secondary" data-act="starSession" data-id="${esc(saved.id)}">مشاهده جلسه</button>` : ""}</div>
+     <div class="hint">«حذف ستاره» فقط از این فهرست حذف می‌کند؛ خودِ تست در جلسه‌اش می‌ماند.</div>`);
+}
+$("starQ").addEventListener("input", e => { starQ = e.target.value; renderStars(); });
+$("starSort").onchange = e => { starSort = e.target.value; renderStars(); };
+
+/* =====================================================================
+   ۳) برنامه‌های مطالعاتی تصویری (IndexedDB)
+   ===================================================================== */
+const IDB = (() => {
+  let dbp = null;
+  function open() {
+    if (dbp) return dbp;
+    dbp = new Promise((res, rej) => {
+      if (!window.indexedDB) return rej(new Error("IndexedDB در این مرورگر در دسترس نیست"));
+      let rq; try { rq = indexedDB.open("testyar-files", 1); } catch (e) { return rej(e); }
+      rq.onupgradeneeded = () => { const d = rq.result; if (!d.objectStoreNames.contains("images")) d.createObjectStore("images", { keyPath: "id" }); };
+      rq.onsuccess = () => { const d = rq.result; d.onversionchange = () => { d.close(); dbp = null; }; res(d); };
+      rq.onerror = () => rej(rq.error || new Error("باز کردن پایگاه تصاویر ممکن نشد"));
+      rq.onblocked = () => rej(new Error("پایگاه تصاویر مسدود است"));
+    });
+    dbp.catch(() => { dbp = null; });
+    return dbp;
+  }
+  const tx = (mode, fn) => open().then(d => new Promise((res, rej) => {
+    let out, t; try { t = d.transaction("images", mode); } catch (e) { rej(e); return; }
+    const r = fn(t.objectStore("images")); if (r) r.onsuccess = () => { out = r.result; };
+    t.oncomplete = () => res(out);
+    t.onerror = () => rej(t.error || new Error("خطای ذخیره‌سازی"));
+    t.onabort = () => rej(t.error && t.error.name === "QuotaExceededError" ? new Error("حافظه‌ی دستگاه برای ذخیره‌ی عکس کافی نیست") : (t.error || new Error("تراکنش لغو شد")));
+  }));
+  return { put: rec => tx("readwrite", s => s.put(rec)), get: id => tx("readonly", s => s.get(id)), del: id => tx("readwrite", s => s.delete(id)), keys: () => tx("readonly", s => s.getAllKeys()), clear: () => tx("readwrite", s => s.clear()) };
+})();
+const MIME_BY_EXT = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" }, EXT_BY_MIME = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+function mimeOf(f) { const t = (f.type || "").toLowerCase(); if (EXT_BY_MIME[t]) return t; const e = ((f.name || "").split(".").pop() || "").toLowerCase(); return MIME_BY_EXT[e] || ""; }
+function decodeImage(blob) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(blob), im = new Image();
+    im.onload = () => res({ im, url, w: im.naturalWidth, h: im.naturalHeight });
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("فایل، تصویر معتبر نیست یا خوانده نشد")); };
+    im.src = url;
+  });
+}
+async function makeThumb(blob) {
+  const d = await decodeImage(blob);
+  try {
+    if (!d.w || !d.h) throw new Error("ابعاد تصویر نامعتبر است");
+    const sc = Math.min(1, 560 / Math.max(d.w, d.h)), w = Math.max(1, Math.round(d.w * sc)), h = Math.max(1, Math.round(d.h * sc)), cv = document.createElement("canvas");
+    cv.width = w; cv.height = h; const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(d.im, 0, 0, w, h);
+    const tb = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.82));
+    return { thumb: tb || null, w: d.w, h: d.h };
+  } finally { URL.revokeObjectURL(d.url); }
+}
+async function buildImageRecord(file) {
+  const mime = mimeOf(file);
+  if (!mime) throw new Error("فقط فرمت‌های JPG، JPEG، PNG و WEBP پشتیبانی می‌شود");
+  if (!file.size) throw new Error("فایل خالی است");
+  if (file.size > 30 * 1048576) throw new Error("حجم عکس بیشتر از ۳۰ مگابایت است");
+  const blob = file.slice(0, file.size, mime), t = await makeThumb(blob);
+  return { id: C.uid(), blob, thumb: t.thumb, mime, name: file.name || "", size: file.size, w: t.w, h: t.h };
+}
+const thumbUrls = []; let plTok = 0, plFilter = "", plSort = "active", planBusy = false, prevUrl = null;
+function revokeThumbs() { while (thumbUrls.length) URL.revokeObjectURL(thumbUrls.pop()); }
+const stLabel = { active: ["فعال", "correct"], upcoming: ["آینده", ""], ended: ["پایان‌یافته", "unanswered"] };
+async function renderPlans() {
+  const now = Date.now(), tok = ++plTok;
+  $("plCount").textContent = fa(db.plans.length) + " برنامه";
+  const cnt = k => k ? db.plans.filter(p => C.planStatus(p, now) === k).length : db.plans.length;
+  $("plChips").innerHTML = chipRow([["", "همه (" + fa(cnt("")) + ")"], ["active", "فعال (" + fa(cnt("active")) + ")"], ["upcoming", "آینده (" + fa(cnt("upcoming")) + ")"], ["ended", "پایان‌یافته (" + fa(cnt("ended")) + ")"]], plFilter, "plFilter");
+  const list = C.sortPlans(C.filterPlans(db.plans, plFilter, now), plSort, now);
+  revokeThumbs();
+  $("plList").innerHTML = list.length ? list.map(p => {
+    const k = C.planStatus(p, now), lab = stLabel[k], days = k === "active" ? Math.max(0, Math.ceil((p.end - now) / 864e5)) : k === "upcoming" ? Math.ceil((p.start - now) / 864e5) : 0;
+    return `<div class="card plan-card"><div data-act="planView" data-id="${p.id}"><div class="thumbph" data-ph="${p.id}">در حال بارگذاری…</div></div>
+    <div class="pcol"><div class="row between"><b>${esc(p.title)}</b><span class="pill ${lab[1]}">${lab[0]}</span></div>
+    <div class="muted small">از ${fd(p.start)} تا ${fd(p.end)}${k === "active" ? " · " + fa(days) + " روز مانده" : k === "upcoming" ? " · " + fa(days) + " روز تا شروع" : ""}</div>
+    ${p.desc ? `<div class="desc">${esc(p.desc)}</div>` : ""}
+    <div class="row"><button class="secondary" data-act="planView" data-id="${p.id}">مشاهده</button><button class="ghost" data-act="planEdit" data-id="${p.id}">ویرایش</button><button class="danger" data-act="planDel" data-id="${p.id}">حذف</button></div></div></div>`;
+  }).join("") : `<div class="empty card">${db.plans.length ? "برنامه‌ای با این فیلتر پیدا نشد." : "هنوز برنامه‌ای ذخیره نشده. با «+ برنامه جدید» عکس برنامه‌ات را اضافه کن."}</div>`;
+  for (const p of list) {
+    if (tok !== plTok) return;
+    let rec = null; try { rec = await IDB.get(p.imageId); } catch (e) {}
+    if (tok !== plTok) return;
+    const ph = $("plList").querySelector(`[data-ph="${p.id}"]`); if (!ph) continue;
+    if (!rec || !(rec.thumb || rec.blob)) { ph.textContent = "تصویر در این دستگاه نیست (از پشتیبان تصاویر بازیابی کن)"; continue; }
+    const url = URL.createObjectURL(rec.thumb || rec.blob); thumbUrls.push(url);
+    const im = document.createElement("img"); im.className = "plan-thumb"; im.alt = p.title; im.src = url; ph.replaceWith(im);
+  }
+}
+function planPreview(file) {
+  if (prevUrl) { URL.revokeObjectURL(prevUrl); prevUrl = null; }
+  const box = $("p_prev"); if (!box) return; box.innerHTML = "";
+  if (!file) return;
+  if (!mimeOf(file)) { box.innerHTML = '<div class="hint" style="color:var(--bad)">فرمت پشتیبانی نمی‌شود (فقط JPG، PNG، WEBP).</div>'; return; }
+  prevUrl = URL.createObjectURL(file); const im = document.createElement("img"); im.className = "prev"; im.src = prevUrl; im.alt = "پیش‌نمایش"; box.appendChild(im);
+}
+function planForm(id) {
+  const old = id ? db.plans.find(x => x.id === id) : null, now = Date.now();
+  const p = old || { title: "", start: C.dayStartTs(now), end: C.dayEndTs(now + 6 * 864e5), desc: "" };
+  openSheet(old ? "ویرایش برنامه" : "برنامه مطالعاتی جدید",
+    `<div class="fields"><div class="field full"><label for="p_title">عنوان برنامه</label><input id="p_title" value="${esc(p.title)}" placeholder="مثلاً برنامه هفتگی آذر"></div></div>
+     ${jfield("p_s", p.start, "تاریخ شروع (شمسی)")}${jfield("p_e", p.end, "تاریخ پایان (شمسی)")}
+     <div class="fields"><div class="field full"><label for="p_desc">توضیحات (اختیاری)</label><textarea id="p_desc">${esc(p.desc)}</textarea></div>
+     <div class="field full"><label for="p_file">${old ? "تغییر عکس (اختیاری)" : "عکس برنامه (JPG، PNG، WEBP)"}</label><input id="p_file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"><div id="p_prev"></div></div></div>
+     <div class="row"><button style="flex:1" id="p_save" data-act="planSave" data-id="${old ? old.id : ""}">ذخیره برنامه</button></div>
+     ${old ? '<div class="hint">اگر عکس جدید انتخاب نکنی، عکس فعلی نگه داشته می‌شود.</div>' : ""}`);
+  fixJDays("p_s"); fixJDays("p_e");
+}
+async function planSave(id) {
+  if (planBusy) return;
+  const old = id ? db.plans.find(x => x.id === id) : null; if (id && !old) return;
+  const title = $("p_title").value.trim() || "برنامه مطالعاتی", desc = $("p_desc").value.trim(), a = jval("p_s"), b = jval("p_e");
+  if (!C.validJalali(a[0], a[1], a[2]) || !C.validJalali(b[0], b[1], b[2])) { toast("تاریخ شمسی معتبر نیست"); return; }
+  const start = C.jalaliToTs(a[0], a[1], a[2]), end = C.jalaliToTs(b[0], b[1], b[2], true);
+  if (end < start) { toast("تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد"); return; }
+  const file = $("p_file").files[0] || null;
+  if (!old && !file) { toast("یک عکس برای برنامه انتخاب کن"); return; }
+  planBusy = true; const btn = $("p_save"); btn.disabled = true; btn.textContent = "در حال ذخیره…";
+  let newImg = null, prev = null;
+  try {
+    const meta = old ? Object.assign({}, old) : { id: C.uid(), createdAt: Date.now() };
+    if (file) { const rec = await buildImageRecord(file); await IDB.put(rec); newImg = rec.id; Object.assign(meta, { imageId: rec.id, mime: rec.mime, name: rec.name, size: rec.size, w: rec.w, h: rec.h }); }
+    Object.assign(meta, { title, desc, start, end, updatedAt: Date.now() });
+    const np = C.normalizePlan(meta); prev = db.plans.slice();
+    db.plans = old ? db.plans.map(x => x.id === id ? np : x) : db.plans.concat([np]);
+    if (!save()) { db.plans = prev; throw new Error("ذخیره‌ی اطلاعات برنامه انجام نشد"); }
+    if (file && old && old.imageId !== np.imageId) IDB.del(old.imageId).catch(() => {});
+    newImg = null; closeSheet(); toast("برنامه ذخیره شد"); renderPlans();
+  } catch (e) {
+    if (newImg) IDB.del(newImg).catch(() => {});
+    alert("ذخیره نشد: " + ((e && e.message) || e)); btn.disabled = false; btn.textContent = "ذخیره برنامه";
+  } finally { planBusy = false; }
+}
+function planDel(id) {
+  const p = db.plans.find(x => x.id === id); if (!p || !confirm("برنامه «" + p.title + "» و عکس آن حذف شود؟")) return;
+  db.plans = db.plans.filter(x => x.id !== id); save(); IDB.del(p.imageId).catch(() => {}); renderPlans(); toast("برنامه حذف شد");
+}
+/* --- نمایشگر تصویر با بزرگ‌نمایی (لمس دو انگشتی، دابل‌تپ، چرخ ماوس، دکمه‌ها) --- */
+const V = { s: 1, x: 0, y: 0, pts: new Map(), d0: 0, s0: 1, url: null, lastTap: 0, lx: 0, ly: 0 };
+const vImg = $("vImg"), vStage = $("vStage");
+function vApply() {
+  const sw = vStage.clientWidth, sh = vStage.clientHeight, iw = vImg.clientWidth, ih = vImg.clientHeight;
+  const mx = Math.max(0, (iw * V.s - sw) / 2), my = Math.max(0, (ih * V.s - sh) / 2);
+  V.x = Math.min(mx, Math.max(-mx, V.x)); V.y = Math.min(my, Math.max(-my, V.y));
+  vImg.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.s})`; $("vPct").textContent = fa(Math.round(V.s * 100)) + "٪";
+}
+function vZoomAt(ns, px, py) {   // px,py نسبت به مرکز صحنه
+  ns = Math.min(8, Math.max(1, ns)); const k = ns / V.s; V.x = px - (px - V.x) * k; V.y = py - (py - V.y) * k; V.s = ns; if (ns === 1) { V.x = 0; V.y = 0; } vApply();
+}
+const vRel = e => { const r = vStage.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+vStage.addEventListener("pointerdown", e => {
+  vStage.setPointerCapture(e.pointerId); V.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (V.pts.size === 2) { const [a, b] = [...V.pts.values()]; V.d0 = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; V.s0 = V.s; }
+  else if (V.pts.size === 1) {
+    const now = Date.now(), [px, py] = vRel(e);
+    if (now - V.lastTap < 300 && Math.hypot(e.clientX - V.lx, e.clientY - V.ly) < 30) { vZoomAt(V.s > 1.05 ? 1 : 2.5, px, py); V.lastTap = 0; } else V.lastTap = now;
+    V.lx = e.clientX; V.ly = e.clientY;
+  }
+});
+vStage.addEventListener("pointermove", e => {
+  if (!V.pts.has(e.pointerId)) return; const p = V.pts.get(e.pointerId);
+  if (V.pts.size === 2) {
+    V.pts.set(e.pointerId, [e.clientX, e.clientY]); const [a, b] = [...V.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, r = vStage.getBoundingClientRect();
+    vZoomAt(V.s0 * d / V.d0, (a[0] + b[0]) / 2 - r.left - r.width / 2, (a[1] + b[1]) / 2 - r.top - r.height / 2);
+  } else if (V.s > 1) { V.x += e.clientX - p[0]; V.y += e.clientY - p[1]; V.pts.set(e.pointerId, [e.clientX, e.clientY]); vApply(); }
+  else V.pts.set(e.pointerId, [e.clientX, e.clientY]);
+});
+["pointerup", "pointercancel"].forEach(t => vStage.addEventListener(t, e => { V.pts.delete(e.pointerId); if (V.pts.size === 1) { const [a] = [...V.pts.values()]; V.lx = a[0]; V.ly = a[1]; } }));
+vStage.addEventListener("wheel", e => { e.preventDefault(); const [px, py] = vRel(e); vZoomAt(V.s * Math.exp(-Math.max(-300, Math.min(300, e.deltaY)) * 0.003), px, py); }, { passive: false });
+window.addEventListener("keydown", e => { if (e.key === "Escape" && $("viewer").classList.contains("open")) vClose(); });
+async function planView(id) {
+  const p = db.plans.find(x => x.id === id); if (!p) return;
+  let rec = null; try { rec = await IDB.get(p.imageId); } catch (e) {}
+  if (!rec || !rec.blob) { toast("عکس این برنامه در دستگاه نیست؛ از «پشتیبان تصاویر» بازیابی کن"); return; }
+  if (V.url) URL.revokeObjectURL(V.url); V.url = URL.createObjectURL(rec.blob);
+  $("vTitle").textContent = p.title; $("vSub").textContent = "از " + fd(p.start) + " تا " + fd(p.end);
+  V.s = 1; V.x = 0; V.y = 0; V.pts.clear(); vImg.onload = vApply; vImg.src = V.url; $("viewer").classList.add("open"); document.body.style.overflow = "hidden"; vApply();
+}
+function vClose() { $("viewer").classList.remove("open"); document.body.style.overflow = ""; vImg.removeAttribute("src"); if (V.url) { URL.revokeObjectURL(V.url); V.url = null; } }
+$("plSort").onchange = e => { plSort = e.target.value; renderPlans(); };
+
+/* =====================================================================
+   ۴) صفحه «بیشتر»، داشبورد، تحلیل زمان
+   ===================================================================== */
+function renderMore() { $("moreStars").textContent = fa(db.stars.length) + " سؤال ستاره‌دار"; $("morePlans").textContent = fa(db.plans.length) + " برنامه ذخیره‌شده"; }
+function homeTime() {
+  const E = C.timeEntries(db), now = Date.now(), T = C.totalsFor(E), D = C.totalsFor(E, { from: C.dayStartTs(now) }), S = C.subjectTotals(E);
+  $("homeTimeBox").innerHTML = `<div class="card"><div class="row between"><h2 style="margin:0">زمان مطالعه</h2><span class="pill">کل</span></div>
+   <div class="grid" style="margin-top:10px">${stat(dur(T.learn), "یادگیری و مطالعه مفهومی") + stat(dur(T.solve), "حل تست") + stat(dur(T.review), "بررسی و تصحیح تست") + stat(dur(T.useful), "مجموع زمان مفید مطالعه")}</div>
+   <div class="hint" style="margin-top:8px">امروز: یادگیری ${dur(D.learn)} · حل ${dur(D.solve)} · بررسی ${dur(D.review)} · مجموع ${dur(D.useful)}</div></div>
+   <div class="card"><h3>تفکیک زمان بر اساس درس</h3><div class="tbl-wrap"><table><tr><th>درس</th><th class="n">یادگیری</th><th class="n">حل</th><th class="n">بررسی</th><th class="n">مجموع</th></tr>${S.map(r => `<tr><td>${esc(r.subject)}</td><td class="n">${dur(r.learn)}</td><td class="n">${dur(r.solve)}</td><td class="n">${dur(r.review)}</td><td class="n"><b>${dur(r.useful)}</b></td></tr>`).join("")}<tr class="tot"><td>مجموع</td><td class="n">${dur(T.learn)}</td><td class="n">${dur(T.solve)}</td><td class="n">${dur(T.review)}</td><td class="n">${dur(T.useful)}</td></tr></table></div></div>
+   <div class="grid"><button class="stat statlink" data-act="goPage" data-v="stars"><b>${fa(db.stars.length)}</b><span>سؤال ستاره‌دار ★</span></button><button class="stat statlink" data-act="goPage" data-v="plans"><b>${fa(db.plans.length)}</b><span>برنامه مطالعاتی ذخیره‌شده</span></button></div>`;
+}
+function barChart(cv, buckets, series, o) {
+  o = o || {}; const w = cv.clientWidth || 300, h = 190, dpr = window.devicePixelRatio || 1; cv.width = w * dpr; cv.height = h * dpr;
+  const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h); x.direction = "ltr";
+  const L0 = 34, R0 = 8, T0 = 18, B0 = 24, tot = b => series.reduce((a, s) => a + (b[s.key] || 0), 0), maxMs = Math.max(0, ...buckets.map(tot));
+  const unitH = maxMs >= 180 * 60000, div = unitH ? 3600000 : 60000, maxV = maxMs / div;
+  x.font = "10px sans-serif"; x.textBaseline = "middle";
+  if (!maxMs) { x.fillStyle = cssv("--muted"); x.textAlign = "center"; x.font = "12px sans-serif"; x.fillText("داده‌ای برای نمایش نیست", w / 2, h / 2); return; }
+  let step = 1; const mag = Math.pow(10, Math.floor(Math.log10(maxV * 1.1))); for (const k of [1, 2, 2.5, 5, 10]) { if (k * mag >= maxV * 1.1) { step = k * mag; break; } }
+  const top = step, py = v => T0 + (h - T0 - B0) * (1 - v / top);
+  x.textAlign = "right"; for (let i = 0; i <= 4; i++) { const v = top * i / 4, y = py(v); x.strokeStyle = cssv("--line"); x.lineWidth = 1; x.beginPath(); x.moveTo(L0, y); x.lineTo(w - R0, y); x.stroke(); x.fillStyle = cssv("--muted"); x.fillText(fa(Math.round(v * 10) / 10, v % 1 ? 1 : 0), L0 - 5, y); }
+  x.textAlign = "left"; x.textBaseline = "top"; x.fillStyle = cssv("--muted"); x.fillText(unitH ? "ساعت" : "دقیقه", L0 + 2, 3);
+  const n = buckets.length, slot = (w - L0 - R0) / n, bw = Math.min(34, slot * 0.64);
+  buckets.forEach((b, i) => {
+    const cx = L0 + slot * (i + 0.5); let acc0 = 0;
+    series.forEach(s => {
+      const v = (b[s.key] || 0) / div; if (v <= 0) return; const y1 = py(acc0 + v), y0 = py(acc0), hh = Math.max(1, y0 - y1);
+      x.fillStyle = cssv(s.color); x.beginPath(); if (x.roundRect) x.roundRect(cx - bw / 2, y1, bw, hh, 3); else x.rect(cx - bw / 2, y1, bw, hh); x.fill(); acc0 += v;
+    });
+    const t = tot(b) / div;
+    if (t > 0 && (n <= 8 || i === n - 1)) { x.fillStyle = cssv("--ink"); x.font = "bold 10px sans-serif"; x.textAlign = "center"; x.textBaseline = "bottom"; x.fillText(fa(Math.round(t * 10) / 10, t % 1 ? 1 : 0), cx, py(t) - 2); x.font = "10px sans-serif"; }
+    const every = Math.ceil(n / 6);
+    if (i % every === 0 || i === n - 1) { x.fillStyle = cssv("--muted"); x.textAlign = "center"; x.textBaseline = "top"; x.fillText(o.lab ? o.lab(b) : b.label, cx, h - B0 + 8); }
+  });
+}
+let trendPeriod = "day";
+function timeAnalysis(sub) {
+  const E = C.timeEntries(db), now = Date.now(), N = { day: 14, week: 12, month: 6 }[trendPeriod], PL = { day: ["امروز", "دیروز"], week: ["این هفته", "هفته قبل"], month: ["این ماه", "ماه قبل"] }[trendPeriod];
+  $("aPeriod").innerHTML = chipRow([["day", "روزانه"], ["week", "هفتگی"], ["month", "ماهانه"]], trendPeriod, "trendPeriod");
+  const T = C.trendSeries(E, trendPeriod, N, sub, now), lab = b => trendPeriod === "month" ? b.label : faDigits(b.label), tot = C.totalsFor(E, { subject: sub });
+  $("aTimeStats").innerHTML = stat(dur(tot.learn), "کل زمان یادگیری") + stat(dur(tot.solve), "کل زمان حل تست") + stat(dur(tot.review), "کل زمان بررسی") + stat(dur(tot.useful), "مجموع زمان مفید");
+  barChart($("cLearn"), T, [{ key: "learn", color: "--c-learn" }], { lab }); barChart($("cSolve"), T, [{ key: "solve", color: "--c-solve" }], { lab });
+  barChart($("cReview"), T, [{ key: "review", color: "--c-review" }], { lab });
+  barChart($("cUseful"), T, [{ key: "learn", color: "--c-learn" }, { key: "solve", color: "--c-solve" }, { key: "review", color: "--c-review" }], { lab });
+  const pv = T[T.length - 2], cu = T[T.length - 1];
+  const row = (n, k) => { const a = cu[k], b = pv[k], d = !b ? (a ? "جدید" : "—") : (a >= b ? "+" : "−") + fa(Math.abs(Math.round((a - b) / b * 100))) + "٪"; return `<tr><td>${n}</td><td class="n">${dur(a)}</td><td class="n">${dur(b)}</td><td class="n" style="color:${!b || a === b ? "var(--muted)" : a > b ? "var(--ok)" : "var(--bad)"}">${d}</td></tr>`; };
+  $("aCompare").innerHTML = `<table><tr><th></th><th class="n">${PL[0]}</th><th class="n">${PL[1]}</th><th class="n">تغییر</th></tr>${row("یادگیری", "learn") + row("حل تست", "solve") + row("بررسی", "review") + row("مجموع مفید", "useful")}</table>`;
+  $("aTimeNote").textContent = "نمودارهای زمان از فیلتر «درس» بالا پیروی می‌کنند" + (sub ? " (الان: " + sub + ")" : "") + " و بازه را همین دکمه‌های روزانه/هفتگی/ماهانه تعیین می‌کنند.";
+}
+
+/* =====================================================================
+   ۵) پشتیبان‌گیری و بازیابی (JSON برای داده‌ها + ZIP جداگانه برای تصاویر)
+   ===================================================================== */
+let pendingImport = null;
+function countsLine(d) { return `${fa(d.sessions.length)} جلسه تست، ${fa(d.learn.length)} جلسه یادگیری، ${fa(d.stars.length)} سؤال جالب، ${fa(d.plans.length)} برنامه مطالعاتی`; }
+function importSheet(inc) {
+  const m = C.mergeDb(db, inc); pendingImport = inc;
+  openSheet("بازیابی از پشتیبان JSON",
+    `<div class="verdict flat">در فایل: ${countsLine(inc)}</div>
+     <div class="hint">گزینه «ادغام» فقط موارد جدید را اضافه می‌کند: ${fa(m.added.sessions)} جلسه تست، ${fa(m.added.learn)} یادگیری، ${fa(m.added.stars)} سؤال جالب، ${fa(m.added.plans)} برنامه جدید. ${fa(m.skipped.sessions + m.skipped.learn + m.skipped.stars + m.skipped.plans)} مورد از قبل وجود دارد و تکراری ثبت نمی‌شود. هیچ‌چیز حذف یا بازنویسی نمی‌شود.</div>
+     <div class="row" style="margin-top:12px"><button style="flex:1" data-act="importMerge">ادغام امن (پیشنهادی)</button></div>
+     <div class="hint" style="margin-top:14px">«جایگزینی کامل» همه داده‌های فعلی را با محتوای فایل عوض می‌کند (پیش از آن یک نسخه امن نگه داشته می‌شود).</div>
+     <div class="row"><button class="danger" data-act="importReplace">جایگزینی کامل</button></div>
+     <div class="hint">عکس برنامه‌ها در JSON نیست؛ بعد از بازیابی، «پشتیبان تصاویر (ZIP)» را هم بازیابی کن.</div>`);
+}
+function importMerge() {
+  if (!pendingImport) return; const m = C.mergeDb(db, pendingImport); const prev = db;
+  db = m.db; if (!save()) { db = prev; return; } pendingImport = null; closeSheet();
+  toast("ادغام انجام شد: " + fa(m.added.sessions + m.added.learn + m.added.stars + m.added.plans) + " مورد جدید"); renderData(); go(page);
+}
+function importReplace() {
+  if (!pendingImport) return;
+  if (!confirm("داده‌های فعلی با فایل جایگزین شود؟ هر چیزی که در فایل نیست از برنامه حذف می‌شود.")) return;
+  if (!sset("testyar.before-import", JSON.stringify(db))) { alert("نسخه امن از داده‌ی فعلی ساخته نشد؛ جایگزینی انجام نمی‌شود. اول پشتیبان JSON بگیر."); return; }
+  const prev = db; db = pendingImport; db.lastBackupAt = prev.lastBackupAt;
+  if (!save()) { db = prev; return; } pendingImport = null; closeSheet(); toast("جایگزینی انجام شد"); theme(); renderData(); go(page);
+}
+async function exportImages() {
+  if (!db.plans.length) { toast("برنامه‌ای برای پشتیبان‌گیری نیست"); return; }
+  const btn = document.querySelector('[data-act="exportImages"]'); btn.disabled = true; toast("در حال ساخت پشتیبان تصاویر…");
+  try {
+    const entries = [], manifest = { app: "testyar", kind: "plan-images", v: 1, createdAt: Date.now(), plans: [] }; let miss = 0;
+    for (const p of db.plans) {
+      const m = Object.assign({}, p); let rec = null; try { rec = await IDB.get(p.imageId); } catch (e) {}
+      if (rec && rec.blob) { const buf = new Uint8Array(await rec.blob.arrayBuffer()), nm = "images/" + p.imageId + "." + (EXT_BY_MIME[rec.mime] || "bin"); m.file = nm; entries.push({ name: nm, size: buf.length, crc: C.crc32(buf), body: rec.blob }); } else miss++;
+      manifest.plans.push(m);
+    }
+    const mb = new TextEncoder().encode(JSON.stringify(manifest, null, 1)); entries.push({ name: "manifest.json", size: mb.length, crc: C.crc32(mb), body: mb });
+    const z = C.zipBuild(entries); download("testyar-images-" + new Date().toISOString().slice(0, 10) + ".zip", new Blob(z.parts, { type: "application/zip" }), "application/zip");
+    toast("پشتیبان تصاویر ساخته شد" + (miss ? " (" + fa(miss) + " عکس موجود نبود)" : ""));
+  } catch (e) { alert("ساخت پشتیبان تصاویر ناموفق بود: " + (e.message || e)); } finally { btn.disabled = false; }
+}
+async function importImages(file) {
+  const rd = (a, b) => file.slice(a, b).arrayBuffer().then(x => new Uint8Array(x));
+  try {
+    const list = await C.zipList(rd, file.size), mf = list.find(e => e.name === "manifest.json"); if (!mf) throw new Error("این فایل پشتیبان تصاویر تست‌یار نیست (manifest.json ندارد)");
+    const man = JSON.parse(new TextDecoder().decode(await C.zipData(rd, mf)));
+    if (!man || man.app !== "testyar" || man.kind !== "plan-images" || !Array.isArray(man.plans)) throw new Error("manifest پشتیبان معتبر نیست");
+    let addedPlans = 0, restored = 0, skipped = 0, failed = 0; const prev = db.plans.slice(); let plans = db.plans.slice();
+    for (const raw of man.plans) {
+      if (!raw || typeof raw !== "object") continue;
+      const meta = C.normalizePlan(raw), ex = plans.find(p => p.id === meta.id), target = ex || meta, ent = raw.file ? list.find(e => e.name === raw.file) : null;
+      let has = null; try { has = await IDB.get(target.imageId); } catch (e) {}
+      if (has && has.blob) { if (!ex) { plans.push(meta); addedPlans++; } else skipped++; continue; }
+      if (ent) {
+        try {
+          const data = await C.zipData(rd, ent), mime = EXT_BY_MIME[meta.mime] ? meta.mime : (MIME_BY_EXT[(ent.name.split(".").pop() || "").toLowerCase()] || "image/jpeg"), blob = new Blob([data], { type: mime });
+          let th = null, w = meta.w, h = meta.h; try { const t = await makeThumb(blob); th = t.thumb; w = t.w; h = t.h; } catch (e) {}
+          await IDB.put({ id: target.imageId, blob, thumb: th, mime, name: meta.name, size: data.length, w, h }); restored++;
+        } catch (e) { failed++; }
+      }
+      if (!ex) { plans.push(meta); addedPlans++; }
+    }
+    db.plans = plans; if (!save()) { db.plans = prev; return; }
+    toast("بازیابی تصاویر: " + fa(restored) + " عکس، " + fa(addedPlans) + " برنامه جدید" + (skipped ? "، " + fa(skipped) + " موجود" : "") + (failed ? "، " + fa(failed) + " ناموفق" : "")); renderData(); if (page === "plans") renderPlans();
+  } catch (e) { alert("بازیابی تصاویر ناموفق بود: " + (e.message || e)); }
+}
+$("importImgFile").onchange = async e => { const f = e.target.files[0]; if (f) await importImages(f); e.target.value = ""; };
+
+async function renderDataV3() {
+  $("dataCounts").textContent = "داده‌های ذخیره‌شده: " + countsLine(db) + ".";
+  try {
+    const keys = await IDB.keys(), set = new Set(keys), miss = db.plans.filter(p => !set.has(p.imageId)).length;
+    let use = ""; try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); use = " · حجم مصرفی کل برنامه ≈ " + fa(Math.round((e.usage || 0) / 1048576)) + " مگابایت"; } } catch (e) {}
+    $("imgInfo").textContent = fa(keys.length) + " عکس در پایگاه تصاویر ذخیره شده" + (miss ? " · " + fa(miss) + " برنامه عکس ندارد (از ZIP بازیابی کن)" : "") + use;
+    $("imgInfo").className = "verdict " + (miss ? "watch" : "flat");
+  } catch (e) { $("imgInfo").textContent = "پایگاه تصاویر در دسترس نیست: " + (e.message || e); $("imgInfo").className = "verdict bad"; }
+}
+const ACTS_V3 = {
+  goPage: d => go(d.v), goMore: () => go("more"),
+  lStart, lPause, lFinish, lDiscard,
+  lSubject: d => { learnSubject = d.v; if (L) { L.subject = d.v; lPersist(); } renderLearn(); },
+  lCommit: d => lCommit(d.mode, d.id),
+  lEdit: d => { const x = db.learn.find(q => q.id === d.id); if (x) openSheet("ویرایش جلسه یادگیری", learnForm("edit", x)); },
+  lAdd: () => openSheet("ثبت دستی جلسه یادگیری", learnForm("manual", { id: "", name: "", subject: learnSubject, topic: "", note: "", date: Date.now(), durationMs: 0 })),
+  lDel: d => lDel(d.id),
+  star: (d, b) => { const on = starToggle(d.sid, d.id); if (on === null) return; if (d.sid === "active") { renderLaps(); renderLast(); } else if (b) { b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; } },
+  starSheet: (d, b) => { const on = starToggle(d.sid, d.id); if (on === null) return; b.textContent = on ? "★ ستاره‌دار (لمس برای حذف ستاره)" : "☆ افزودن به سؤالات جالب"; if (d.sid === "active") { renderLaps(); renderLast(); } },
+  starOpen: d => starDetail(d.id), starFilter: d => { starFilter = d.v; renderStars(); },
+  starNote: d => { const st = db.stars.find(x => x.lapId === d.id); if (!st) return; st.note = $("st_note").value.trim(); save(); renderStars(); toast("یادداشت ذخیره شد"); },
+  starRemove: d => { if (!confirm("از سؤالات جالب حذف شود؟ (خودِ تست در جلسه‌اش می‌ماند.)")) return; C.removeStar(db, d.id); save(); closeSheet(); renderStars(); toast("ستاره حذف شد"); },
+  starEdit: d => { editLap(d.sid, d.id); afterEdit = () => { renderStars(); starDetail(d.id); }; },
+  starSession: d => { closeSheet(); showSession(d.id); },
+  plFilter: d => { plFilter = d.v; renderPlans(); }, planNew: () => planForm(""), planEdit: d => planForm(d.id), planSave: d => planSave(d.id), planDel: d => planDel(d.id), planView: d => planView(d.id),
+  vClose, vZoomIn: () => vZoomAt(V.s * 1.5, 0, 0), vZoomOut: () => vZoomAt(V.s / 1.5, 0, 0), vReset: () => vZoomAt(1, 0, 0),
+  trendPeriod: d => { trendPeriod = d.v; analysis(); },
+  exportLearnCsv: () => download("testyar-learning.csv", "﻿" + C.learnCsv(db), "text/csv;charset=utf-8"),
+  exportImages, importMerge, importReplace
+};
+/* =====================================================================
+   نسخه ۴ — هدف روزانه/هفتگی، پومودورو، یادآوری، پیش‌بینی آزمون، جست‌وجوی سراسری، گزارش هفتگی
+   ===================================================================== */
+const S = () => db.settings;
+const pnum = v => { const s = norm(v).replace(/[٫,،]/g, ".").trim(); return s === "" ? NaN : Number(s); };
+const dayKey = ts => C.jalaliParts(ts).join("-");
+let actx = null;
+function ensureAudio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (AC && !actx) actx = new AC(); if (actx && actx.state === "suspended") actx.resume(); } catch (e) {} }
+function beep() {
+  try {
+    if (!actx) return; const t = actx.currentTime;
+    [0, .28, .56].forEach((d, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = i === 2 ? 988 : 784; g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.25, t + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d + .22); o.connect(g); g.connect(actx.destination); o.start(t + d); o.stop(t + d + .25); });
+  } catch (e) {}
+}
+function askNotify() {
+  try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().then(p => { if (p !== "granted") toast("اعلان سیستم فعال نشد؛ هشدارها فقط داخل برنامه نشان داده می‌شوند"); }); } catch (e) {}
+}
+function notify(title, body) {
+  toast(title + " · " + body); buzz([200, 100, 200]); beep();
+  try {
+    if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+      const o = { body, icon: "icon-192.png", dir: "rtl", lang: "fa", tag: "testyar" };
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(r => r ? r.showNotification(title, o) : new Notification(title, o)).catch(() => {});
+      else new Notification(title, o);
+    }
+  } catch (e) {}
+}
+
+/* ---------- ۲) هدف روزانه و هفتگی + رشته‌ی روزهای پیاپی ---------- */
+function goalBar(label, cur, goal, f) {
+  const done = goal > 0 && cur >= goal, p = goal > 0 ? Math.min(100, cur / goal * 100) : 0;
+  return `<div style="margin:9px 0"><div class="row between small"><span>${label}</span><span style="${done ? "color:var(--ok);font-weight:800" : "color:var(--muted)"}">${f(cur)} از ${f(goal)}${done ? " ✓" : ""}</span></div><div class="bar slim"><i style="width:${p}%"></i></div></div>`;
+}
+function homeGoals() {
+  const el = $("goalBox"); if (!el) return; const s = S(), P = C.goalProgress(db, Date.now());
+  if (!(s.goalDayLearn || s.goalDayTests || s.goalWeekLearn || s.goalWeekTests)) {
+    el.innerHTML = `<div class="card"><div class="row between"><h2 style="margin:0">هدف مطالعه</h2><span class="pill">تنظیم نشده</span></div><div class="hint">برای هر روز و هفته هدف بگذار تا پیشرفتت و رشته‌ی روزهای پیاپی را همین‌جا ببینی.</div><div class="row"><button data-act="goalSettings">تنظیم هدف و یادآوری</button></div></div>`; return;
+  }
+  const mf = x => dur(x * 60000), nf = x => fa(x);
+  el.innerHTML = `<div class="card"><div class="row between"><h2 style="margin:0">هدف مطالعه</h2><span class="pill ${P.streak ? "correct" : ""}">رشته: ${fa(P.streak)} روز پیاپی</span></div>
+   ${s.goalDayLearn ? goalBar("امروز · یادگیری", P.day.learn, s.goalDayLearn * 60000, dur) : ""}${s.goalDayTests ? goalBar("امروز · تست", P.day.tests, s.goalDayTests, nf) : ""}
+   ${s.goalWeekLearn ? goalBar("این هفته · یادگیری", P.week.learn, s.goalWeekLearn * 60000, dur) : ""}${s.goalWeekTests ? goalBar("این هفته · تست", P.week.tests, s.goalWeekTests, nf) : ""}
+   <div class="row between" style="margin-top:8px"><span class="hint">${fa(P.week.days)} روز از این هفته هدف روزانه را گرفته‌ای${P.day.met ? " · امروز هدف انجام شد ✓" : ""}</span><button class="ghost" data-act="goalSettings">تنظیم</button></div></div>`;
+}
+function goalSheet() {
+  const s = S(), h = m => m ? String(Math.round(m / 60 * 100) / 100) : "";
+  openSheet("تنظیم هدف و یادآوری", `<div class="fields">
+    <div class="field"><label for="g_dl">هدف روزانه یادگیری (ساعت)</label><input id="g_dl" inputmode="decimal" value="${h(s.goalDayLearn)}" placeholder="مثلاً ۲"></div>
+    <div class="field"><label for="g_dt">هدف روزانه تست (تعداد)</label><input id="g_dt" inputmode="numeric" value="${s.goalDayTests || ""}" placeholder="مثلاً ۶۰"></div>
+    <div class="field"><label for="g_wl">هدف هفتگی یادگیری (ساعت)</label><input id="g_wl" inputmode="decimal" value="${h(s.goalWeekLearn)}" placeholder="مثلاً ۱۴"></div>
+    <div class="field"><label for="g_wt">هدف هفتگی تست (تعداد)</label><input id="g_wt" inputmode="numeric" value="${s.goalWeekTests || ""}" placeholder="مثلاً ۳۵۰"></div></div>
+    <div class="hint">خالی یا ۰ یعنی بدون هدف. «رشته» تعداد روزهای پیاپی است که همه‌ی هدف‌های روزانه‌ی تنظیم‌شده را گرفته‌ای.</div>
+    <h3 style="margin-top:16px">یادآوری روزانه</h3>
+    <div class="row" style="gap:10px"><label style="display:flex;align-items:center;gap:6px;font-weight:700"><input type="checkbox" id="r_on" style="width:auto"${s.remindOn ? " checked" : ""}> فعال</label><span class="muted small">ساعت</span><input id="r_time" type="time" value="${esc(s.remindTime)}" style="width:130px"></div>
+    <div class="hint">اگر تا آن ساعت هدف امروز انجام نشده باشد (یا اصلاً مطالعه‌ای ثبت نشده باشد) هشدار می‌دهد. چون برنامه آفلاین و بدون سرور است، یادآوری فقط وقتی کار می‌کند که برنامه باز یا در پس‌زمینه‌ی فعال گوشی باشد؛ اگر سیستم‌عامل آن را ببندد، با باز کردن بعدی نشان داده می‌شود.</div>
+    <div class="row" style="margin-top:12px"><button style="flex:1" data-act="goalSave">ذخیره</button></div>`);
+}
+function goalSave() {
+  const rd = (id, max) => { const raw = $(id).value.trim(); if (raw === "") return 0; const v = pnum(raw); return Number.isFinite(v) && v >= 0 && v <= max ? v : NaN; };
+  const dl = rd("g_dl", 24), dt = rd("g_dt", 2000), wl = rd("g_wl", 168), wt = rd("g_wt", 10000);
+  if ([dl, dt, wl, wt].some(Number.isNaN)) { toast("عدد معتبر وارد کن (حداکثر ۲۴ ساعت در روز، ۱۶۸ ساعت در هفته)"); return; }
+  const old = S(), n = Object.assign({}, old, { goalDayLearn: Math.round(dl * 60), goalDayTests: Math.round(dt), goalWeekLearn: Math.round(wl * 60), goalWeekTests: Math.round(wt), remindOn: $("r_on").checked, remindTime: $("r_time").value || "20:00" });
+  if (n.remindTime !== old.remindTime || !old.remindOn) n.lastRemindDay = "";
+  const prev = db.settings; db.settings = C.normalizeSettings(n);
+  if (!save()) { db.settings = prev; return; }
+  if (db.settings.remindOn) askNotify();
+  closeSheet(); toast("تنظیمات ذخیره شد"); if (page === "home") homeGoals(); checkReminder();
+}
+function checkReminder() {
+  const s = S(); if (!s || !s.remindOn) return;
+  const now = new Date(), [hh, mm] = s.remindTime.split(":").map(Number); if (now.getHours() * 60 + now.getMinutes() < hh * 60 + mm) return;
+  const k = dayKey(now.getTime()); if (s.lastRemindDay === k) return;
+  s.lastRemindDay = k; save();
+  const P = C.goalProgress(db, now.getTime()), any = s.goalDayLearn || s.goalDayTests, unmet = any ? !P.day.met : (P.day.learn === 0 && P.day.tests === 0);
+  if (unmet) notify("یادآوری مطالعه", any ? "هنوز به هدف امروزت نرسیده‌ای." : "امروز هنوز مطالعه‌ای ثبت نکرده‌ای.");
+  if (page === "home") homeGoals();
+}
+
+/* ---------- ۵) پومودورو برای تایمر یادگیری ---------- */
+function pomoTick() {
+  if (!L) return;
+  for (let i = 0; i < 3; i++) {
+    const s = S(), r = C.pomoStep({ acc: L.acc, running: L.running, startWall: L.startWall, blockStart: L.blockStart || 0, brkEnd: L.brk || 0 }, Date.now(), s.pomoOn ? s.pomoWork * 60000 : 0, s.pomoBreak * 60000);
+    if (r.action === "none") return;
+    if (r.action === "toBreak") {
+      L.acc = r.acc; L.running = false; L.startWall = 0; L.brk = r.brkEnd; lPersist(); syncWake();
+      notify("وقت استراحت", fa(s.pomoBreak) + " دقیقه استراحت کن؛ زمان استراحت جزو یادگیری حساب نمی‌شود."); if (page === "learn") renderLearn();
+    } else {
+      L.brk = 0; L.blockStart = L.acc; lPersist(); if (!L.running) stopLTick();
+      notify("استراحت تمام شد", "برای شروع بلوک بعدی «ادامه» را بزن."); if (page === "learn") renderLearn();
+    }
+  }
+}
+function pomoText() {
+  const el = $("lPomo"); if (!el) return; const s = S(); let t = "";
+  if (L && L.brk) t = "استراحت: " + C.fmtHMS(Math.max(0, L.brk - Date.now())).slice(3) + " مانده";
+  else if (L && L.running && s.pomoOn) t = "تا استراحت: " + C.fmtHMS(Math.max(0, (L.blockStart || 0) + s.pomoWork * 60000 - lElapsed())).slice(3);
+  else if (s.pomoOn) t = "با شروع، بعد از هر " + fa(s.pomoWork) + " دقیقه یادگیری، " + fa(s.pomoBreak) + " دقیقه استراحت می‌کنی.";
+  el.textContent = t;
+}
+function pomoRender() {
+  const s = S(), set = (id, v) => { const e = $(id); if (e && document.activeElement !== e) e.value = v; };
+  $("lPomoOn").checked = !!s.pomoOn; set("lPomoWork", s.pomoWork); set("lPomoBreak", s.pomoBreak); pomoText();
+}
+$("lPomoOn").onchange = e => { S().pomoOn = e.target.checked; save(); if (e.target.checked) { askNotify(); ensureAudio(); } pomoRender(); };
+["lPomoWork", "lPomoBreak"].forEach(id => $(id).addEventListener("change", () => {
+  const w = pnum($("lPomoWork").value), b = pnum($("lPomoBreak").value), s = S();
+  if (Number.isFinite(w) && w >= 1 && w <= 180) s.pomoWork = w; if (Number.isFinite(b) && b >= 1 && b <= 60) s.pomoBreak = b;
+  save(); pomoRender();
+}));
+
+/* ---------- ۶) پیش‌بینی آزمون ---------- */
+function predictUi() {
+  const el = $("pxOut"); if (!el) return; const mn = pnum($("pxMin").value), q = pnum($("pxQ").value), P = C.predictExam(db, mn, q), sec = ms => (ms < 10000 ? fa(Math.round(ms / 100) / 10, 1) : fa(Math.round(ms / 1000))) + " ثانیه";
+  if (!P.ok) { el.innerHTML = `<div class="empty">${P.n < 5 ? "برای پیش‌بینی دست‌کم ۵ تست با زمان ثبت‌شده لازم است (الان " + fa(P.n) + " تا)." : "مدت و تعداد تست را درست وارد کن."}</div>`; return; }
+  const lines = [`میانه‌ی زمان حل تو ${sec(P.med)} است و زمان مجاز هر تست ${sec(P.perQuestionMs)}.`];
+  if (P.reach >= 1) lines.push(`با این سرعت همه‌ی ${fa(q)} تست را در ${dur(P.needMs)} می‌زنی و ${dur(P.spareMs)} برای مرور می‌ماند.`);
+  else lines.push(`در ${fa(mn)} دقیقه حدود ${fa(P.attempts)} تست از ${fa(q)} تا را می‌رسی (${fa(Math.round(P.reach * 100))}٪). برای رسیدن به همه، میانه‌ی زمانت باید به ${sec(P.perQuestionMs)} برسد.`);
+  if (P.expectedCorrect != null) lines.push(`با دقت فعلی (${fa(Math.round(P.acc))}٪ روی پاسخ‌های داده‌شده) حدود ${fa(Math.round(P.expectedCorrect))} تست صحیح انتظار می‌رود.`);
+  const rows = P.order.map((r, i) => `<tr><td class="n">${fa(i + 1)}</td><td>${esc(r.subject)}</td><td class="n">${sec(r.med)}</td><td class="n">${r.acc == null ? "—" : fa(Math.round(r.acc)) + "٪"}</td><td class="n">${fa(r.cpm, 2)}</td></tr>`).join("");
+  el.innerHTML = `<div class="verdict ${P.reach >= 1 ? "real" : "watch"}">${lines.map(esc).join("<br>")}</div>
+   ${rows ? `<h3 style="margin-top:12px">ترتیب پیشنهادی درس‌ها (بهترین نسبت سرعت و دقت اول)</h3><div class="tbl-wrap"><table><tr><th class="n">#</th><th>درس</th><th class="n">میانه زمان</th><th class="n">دقت</th><th class="n">صحیح/دقیقه</th></tr>${rows}</table></div>` : '<div class="hint" style="margin-top:8px">برای ترتیب پیشنهادی، از هر درس دست‌کم ۳ تست لازم است.</div>'}
+   <div class="hint" style="margin-top:8px">بر پایه‌ی ${fa(P.n)} تست ${P.usedTimed ? "جلسات زمان‌دار" : "ثبت‌شده"}. این فقط یک برآورد است؛ در آزمون واقعی استرس و درجه‌ی سختی نتیجه را تغییر می‌دهد.</div>`;
+}
+["pxMin", "pxQ"].forEach(id => $(id).addEventListener("input", predictUi));
+
+/* ---------- ۹) جست‌وجوی سراسری ---------- */
+const gsNorm = s => norm(s).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[‌‏]/g, "");
+function gsItems() {
+  const out = [], j = a => a.filter(x => x !== "" && x != null).join(" · ");
+  db.sessions.forEach(s => {
+    out.push({ t: "جلسه تست", title: s.name || "جلسه", sub: j([s.subject, s.topic, fd(s.date)]), hay: [s.name, s.subject, s.topic].join(" "), act: "gsSession", id: s.id, ts: s.date });
+    s.laps.forEach(l => out.push({ t: "تست", title: l.name || "تست " + l.number, sub: j([l.subject || s.subject, l.topic || s.topic, l.source ? "منبع: " + l.source : "", s.name]), hay: [l.name, l.number, l.subject, l.topic, s.topic, l.source, l.note, l.reason, l.difficulty, s.name].join(" "), act: "gsSession", id: s.id, ts: l.createdAt || s.date, note: l.note }));
+  });
+  db.learn.forEach(x => out.push({ t: "یادگیری", title: x.name || x.subject, sub: j([x.subject, x.topic, fd(x.date), dur(x.durationMs)]), hay: [x.name, x.subject, x.topic, x.note].join(" "), act: "lEdit", id: x.id, ts: x.date, note: x.note }));
+  db.stars.forEach(st => { const n = st.snap; out.push({ t: "سؤال جالب", title: "★ " + (n.name || "تست " + n.number), sub: j([n.subject, n.topic, n.source ? "منبع: " + n.source : ""]), hay: [n.name, n.number, n.subject, n.topic, n.source, n.note, st.note, n.sessionName].join(" "), act: "starOpen", id: st.lapId, ts: st.starredAt, note: st.note }); });
+  db.plans.forEach(p => out.push({ t: "برنامه", title: p.title, sub: j(["از " + fd(p.start) + " تا " + fd(p.end)]), hay: [p.title, p.desc].join(" "), act: "planView", id: p.id, ts: p.start, note: p.desc }));
+  return out;
+}
+function renderSearch() {
+  const q = gsNorm($("gsQ").value).trim(), info = $("gsInfo"), list = $("gsList");
+  if (!q) { info.textContent = "عبارت مورد نظر را بنویس؛ در جلسات، تست‌ها (نام، مبحث، منبع، یادداشت)، یادگیری، سؤالات جالب و برنامه‌ها جست‌وجو می‌شود."; list.innerHTML = ""; return; }
+  const toks = q.split(/\s+/), all = gsItems().filter(it => { const h = gsNorm(it.hay); return toks.every(t => h.includes(t)); }).sort((a, b) => b.ts - a.ts);
+  info.textContent = fa(all.length) + " نتیجه" + (all.length > 80 ? " (۸۰ مورد اول نمایش داده می‌شود)" : "");
+  list.innerHTML = all.length ? all.slice(0, 80).map(it => `<div class="card scard" data-act="${it.act}" data-id="${esc(it.id)}"><div class="row between"><b>${esc(it.title)}</b><span class="tag">${it.t}</span></div><div class="muted small" style="margin-top:4px">${esc(it.sub)}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>`).join("") : '<div class="empty card">موردی پیدا نشد.</div>';
+}
+$("gsQ").addEventListener("input", renderSearch);
+
+/* ---------- ۱۰) گزارش هفتگی قابل اشتراک (تصویر / PDF) ---------- */
+const WD = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+let rpWeek = 0;
+function rpData() { const d = new Date(C.weekStartTs(Date.now())); d.setDate(d.getDate() - rpWeek * 7); return C.weekReport(db, d.getTime(), Date.now()); }
+function drawReport(cv, R) {
+  const W = 1080, H = 1800, x = cv.getContext("2d"), XR = W - 56, FONT = 'Vazirmatn,Tahoma,"Segoe UI",sans-serif'; cv.width = W; cv.height = H;
+  const T = (s, X, Y, size, color, weight, align) => { x.font = (weight || 500) + " " + size + "px " + FONT; x.direction = "rtl"; x.textAlign = align || "right"; x.textBaseline = "alphabetic"; x.fillStyle = color; x.fillText(String(s), X, Y); };
+  const rr = (X, Y, w, h, r, fill, stroke) => { x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, r) : x.rect(X, Y, w, h); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = 2; x.stroke(); } };
+  const NAVY = "#0f1f3d", MUTE = "#5b6b86", LINE = "#dbe7f2", BOX = "#f1f7fc", CL = "#0284c7", CS = "#34b27b", CR = "#f0a02b";
+  x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+  const g = x.createLinearGradient(0, 0, W, 230); g.addColorStop(0, "#38b6f0"); g.addColorStop(1, "#0369a1"); x.fillStyle = g; x.fillRect(0, 0, W, 230);
+  T("گزارش هفتگی تست‌یار", XR, 104, 60, "#fff", 800); T(fd(R.from) + " تا " + fd(R.to), XR, 168, 32, "#e3f4ff", 500);
+  const box = (X, Y, w, h, val, label) => { rr(X, Y, w, h, 22, BOX, LINE); T(val, X + w - 26, Y + h * .56, w > 300 ? 54 : 40, NAVY, 800); T(label, X + w - 26, Y + h - 24, w > 300 ? 28 : 24, MUTE, 500); };
+  const t = R.totals, b1 = [[dur(t.learn), "یادگیری و مطالعه"], [dur(t.solve), "حل تست"], [dur(t.review), "بررسی و تصحیح"], [dur(t.useful), "مجموع زمان مفید"]];
+  b1.forEach((b, i) => box(XR - 472 - (i % 2) * 496, 270 + Math.floor(i / 2) * 174, 472, 150, b[0], b[1]));
+  const b2 = [[fa(R.tests), "تعداد تست"], [R.acc == null ? "—" : fa(Math.round(R.acc)) + "٪", "دقت"], [fa(R.goalDays) + " از ۷", "روز هدف"], [fa(R.streak), "رشته (روز)"]];
+  b2.forEach((b, i) => box(XR - 227 - i * 247, 640, 227, 130, b[0], b[1]));
+  T("زمان مطالعه‌ی روزانه (دقیقه)", XR, 840, 34, NAVY, 800);
+  const cx0 = 110, cx1 = XR, cy0 = 890, cy1 = 1150, mx = Math.max(60, ...R.days.map(d => (d.learn + d.solve + d.review) / 60000)), top = Math.ceil(mx / 60) * 60;
+  for (let i = 0; i <= 4; i++) { const yy = cy1 - (cy1 - cy0) * i / 4; x.strokeStyle = LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx0, yy); x.lineTo(cx1, yy); x.stroke(); T(fa(Math.round(top * i / 4)), cx0 - 10, yy + 8, 22, MUTE, 500, "right"); }
+  const slot = (cx1 - cx0) / 7, bw = 70;
+  R.days.forEach((d, i) => {
+    const cx = cx1 - slot * (i + .5); let acc = 0;
+    [["learn", CL], ["solve", CS], ["review", CR]].forEach(([k, c]) => { const v = d[k] / 60000; if (v <= 0) return; const y1 = cy1 - (cy1 - cy0) * (acc + v) / top, y0 = cy1 - (cy1 - cy0) * acc / top; rr(cx - bw / 2, y1, bw, Math.max(2, y0 - y1), 6, c); acc += v; });
+    if (acc > 0) T(fa(Math.round(acc)), cx, cy1 - (cy1 - cy0) * acc / top - 10, 22, NAVY, 700, "center");
+    T(WD[i], cx, cy1 + 38, 24, d.met ? CS : NAVY, d.met ? 800 : 500, "center"); const p = C.jalaliParts(d.ts); T(fa(p[1]) + "/" + fa(p[2]), cx, cy1 + 68, 20, MUTE, 500, "center");
+  });
+  [["یادگیری", CL], ["حل تست", CS], ["بررسی", CR]].forEach((l, i) => { const X = XR - i * 190; rr(X - 24, 1230, 24, 24, 6, l[1]); T(l[0], X - 34, 1252, 26, NAVY, 500); });
+  T("جدول درس‌ها", XR, 1330, 34, NAVY, 800);
+  const cols = [["درس", XR, "right"], ["یادگیری", 700, "center"], ["حل", 540, "center"], ["بررسی", 400, "center"], ["تست", 270, "center"], ["دقت", 150, "center"]];
+  cols.forEach(c => T(c[0], c[1], 1384, 24, MUTE, 700, c[2])); x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(56, 1402); x.lineTo(XR, 1402); x.stroke();
+  R.subjects.forEach((r, i) => {
+    const y = 1456 + i * 58; if (i % 2 === 0) rr(56, y - 38, XR - 56, 54, 10, "#f7fbfe");
+    [[r.subject, XR, "right"], [dur(r.learn), 700, "center"], [dur(r.solve), 540, "center"], [dur(r.review), 400, "center"], [fa(r.tests), 270, "center"], [r.acc == null ? "—" : fa(Math.round(r.acc)) + "٪", 150, "center"]].forEach(c => T(c[0], c[1], y, 26, NAVY, c[0] === r.subject ? 700 : 500, c[2]));
+  });
+  T("ساخته‌شده با تست‌یار  —  " + fd(Date.now()), W / 2, 1764, 22, MUTE, 500, "center");
+}
+function renderReport() {
+  $("rpChips").innerHTML = chipRow([["0", "این هفته"], ["1", "هفته قبل"], ["2", "۲ هفته قبل"]], String(rpWeek), "rpWeek");
+  drawReport($("rpCanvas"), rpData());
+}
+const rpBlob = (type, q) => new Promise((res, rej) => $("rpCanvas").toBlob(b => b ? res(b) : rej(new Error("ساخت تصویر ممکن نشد")), type, q));
+async function rpShare() {
+  try {
+    drawReport($("rpCanvas"), rpData()); const b = await rpBlob("image/png"), name = "testyar-weekly-" + new Date().toISOString().slice(0, 10) + ".png", f = new File([b], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "گزارش هفتگی تست‌یار" }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    download(name, b, "image/png"); toast("تصویر گزارش ذخیره شد");
+  } catch (e) { alert("ساخت تصویر ناموفق بود: " + (e.message || e)); }
+}
+async function rpPdf() {
+  try {
+    drawReport($("rpCanvas"), rpData()); const b = await rpBlob("image/jpeg", .92), buf = new Uint8Array(await b.arrayBuffer()), cv = $("rpCanvas");
+    const parts = C.pdfFromJpeg(buf, cv.width, cv.height); download("testyar-weekly-" + new Date().toISOString().slice(0, 10) + ".pdf", new Blob(parts, { type: "application/pdf" }), "application/pdf"); toast("PDF گزارش ساخته شد");
+  } catch (e) { alert("ساخت PDF ناموفق بود: " + (e.message || e)); }
+}
+
+/* ---------- میانبر راه‌اندازی سریع (از manifest) و زمان‌بندی یادآوری ---------- */
+function routeFromUrl() {
+  try {
+    const q = new URLSearchParams(location.search), g = q.get("go"); if (!g) return;
+    if (["learn", "timer", "home"].includes(g)) { go(g); if (q.get("start") === "1") { if (g === "learn" && !(L && L.running)) lStart(); if (g === "timer" && !running) start(); } }
+    history.replaceState(null, "", location.pathname + location.hash);
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkReminder(); });
+const ACTS_V4 = {
+  goalSettings: goalSheet, goalSave, rpWeek: d => { rpWeek = Number(d.v) || 0; renderReport(); }, rpShare, rpPdf,
+  gsSession: d => showSession(d.id)
+};
+
+/* ---------- رویدادها ---------- */
+const acts = {
+  start, pause, finish, undo, reading, reset: resetAll, reviewStart: startReview, reviewStop: () => stopReview(false), closeSheet: () => { afterEdit = null; closeSheet(); }, exportJson, exportCsv, clearAll,
+  lap: (d) => lap(d.v), subject: d => { curSubject = d.v; if (session) { session.subject = curSubject; persistActive(); } renderTimerPage(); },
+  quickSubject: d => { curSubject = d.v; go("timer"); },
+  lastRes: d => { const l = lastLap(); if (!l) return; l.result = d.v; persistActive(); renderLaps(); renderLast(); },
+  lastReason: d => { const l = lastLap(); if (!l) return; l.reason = l.reason === d.v ? "" : d.v; persistActive(); renderLaps(); renderLast(); },
+  lastDiff: d => { const l = lastLap(); if (!l) return; l.difficulty = l.difficulty === d.v ? "" : d.v; persistActive(); renderLast(); },
+  editLap: d => editLap(d.sid, d.id), saveLap: d => saveLap(d.sid, d.id), delLap: d => delLap(d.sid, d.id), cycle: d => cycle(d.sid, d.id),
+  setRes: d => { const f = findLap(d.sid, d.id); if (!f) return; f.l.result = d.v; save(); const t = $("sheet").querySelector(".box").scrollTop; showResults(d.sid); $("sheet").querySelector(".box").scrollTop = t; },
+  showSession: d => showSession(d.id), editSession: d => editSession(d.id), saveSession: d => saveSession(d.id), delSession: d => delSession(d.id),
+  ...ACTS_V3,
+  ...ACTS_V4
+};
+document.addEventListener("click", e => {
+  const n = e.target.closest(".nav button"); if (n) { go(n.dataset.page); return; }
+  const b = e.target.closest("[data-act]"); if (b && acts[b.dataset.act]) { e.stopPropagation(); acts[b.dataset.act](b.dataset, b); }
+});
+["sessionName", "sessionType", "sessionTopic", "targetMinutes", "seqFirst", "seqDiff"].forEach(id => $(id).addEventListener("input", () => { saveSetup(); seqPreview(); updateClock(); }));
+// فیلترها
+const subjOpts = '<option value="">همه درس‌ها</option>' + C.SUBJECTS.map(s => `<option>${s}</option>`).join("");
+$("fSubject").innerHTML = subjOpts; $("aSubject").innerHTML = subjOpts;
+["fSubject", "fRange"].forEach(i => $(i).onchange = renderSessions); $("fText").oninput = renderSessions;
+["aSubject", "aRange", "aType"].forEach(i => $(i).onchange = analysis);
+window.addEventListener("resize", () => { if (page === "home") home(); if (page === "analysis") analysis(); });
+let deferred = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("installBtn").style.display = "inline-block"; });
+$("installBtn").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("installBtn").style.display = "none"; };
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+
+theme(); if (session && session.targetMinutes && acc >= session.targetMinutes * 60000) targetNotified = true;
+if (loadNote === "migrated") save();
+if (loadNote.indexOf("unreadable") === 0 && !db.sessions.length) alert("اطلاعات ذخیره‌شده‌ی قبلی خوانده نشد. نسخه‌ی خام آن در حافظه‌ی مرورگر نگه داشته شده است؛ لطفاً پیش از هر ثبت جدید با پشتیبان‌گیری یا بازیابی اقدام کن.");
+if (L && (L.running || L.brk)) startLTick();
+go(session ? "timer" : L ? "learn" : "home");
+routeFromUrl(); checkReminder(); setInterval(checkReminder, 30000);
+if (session) toast("جلسه ناتمام بازیابی شد (متوقف). برای ادامه «ادامه» را بزن.");
+else if (L && lNotice) toast(lNotice);
+// برای آزمون‌های مرورگر
+window.__testyar = { get db() { return db; }, get session() { return session; }, get learn() { return L; }, get rpWeek() { return rpWeek; }, checkReminder, save };
+})();
+</script>
+</body>
+</html>
